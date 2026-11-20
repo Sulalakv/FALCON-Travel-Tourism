@@ -5,9 +5,7 @@
     
     
 }
-/* body{
-    background: linear-gradient(rgb(152, 174, 183),rgb(11, 52, 70));
-} */
+
 :root{
   --max-width: 1200px;
   --primary-color: #669ccb;
@@ -19,112 +17,8 @@
 
 }
 
-.nav{
-    background-color: rgba(64, 224, 208,0.5);
-    /* background-color:rgba(33, 28, 28,0.5); */
-    /* border: 1px solid white; */
 
-    border-radius: 0 30px 0 30px;
-    inset: 1;
-    /* position: fixed;
-    left: 15%; */
-    position: relative;
-    top: 10%;
-    display: block;
 
-}
-header{
-    width: 1140px;
-    max-width: 80%;
-    margin: auto;
-    height: 140px;
-    top: 20px;
-    z-index: 100;
-    overflow: hidden;
-    /* border: 1px solid white; */
-}
-.head{
-    width: 1140px;
-    height:80px ;
-    background-color: rgba(0,0 , 0, 0.3);
-    display: flex;
-    position: fixed;
-    position: relative;   
-    text-align: center;
-    font-size: 25px;
-    color: white;
-    font-weight: bold;
-    letter-spacing: 10px;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 20px 30px rgba(0,0,0,0.15);
-
-}
-.head h1{
-    color: white;
-    text-align: center;
-    position: relative;
-    top: 10px;
-    
-}
-#logo,.bgv{
-    position: relative;
-    left: 25vw;
-}
-.navigation{
-    position: fixed;
-    position: relative;
-    display: flex;
-    /* justify-content: center; */
-    /* align-items: center; */
-    /* margin: 5px; */
-}
-.navigation ul{
-    display: flex;
-}
-.navigation ul li{
-    position: relative;
-    width: 100px;
-    height: 50px;
-    list-style: none;
-    z-index: 1;
-}
-.navigation ul li a{
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    text-align: center;
-    font-weight: 500;
-}
-.navigation ul li a .icon{
-    position: relative;
-    display: block;
-    line-height: 50px;
-    font-size: 1.5rem;
-    text-align: center;
-    color: #fff;
-    transition: .5s;
-}
-.navigation ul li:hover a .icon{
-    transform: translateY(-32px);
-}
-.navigation ul li a .test{
-    position: absolute;
-    color: #fff;
-    font-weight: 400;
-    font-size: .75em;
-    letter-spacing: .25em;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: .5s;
-}
-.navigation ul li:hover a .test{
-    opacity: 1;
-    transform: translateY(10px);
-    
-}
 
 /* slider */
 .pstn{
@@ -398,14 +292,8 @@ header{
     }
   }
 
-  .clr-box{
-    background: linear-gradient(rgb(152, 174, 183),rgb(11, 52, 70));
-   
-  }
-  .clr-box h1{
-    color: white;
-    font-size: 50px;
-  }
+  
+  
 /*** Footer ***/
 .footer .btn.btn-social {
     margin-right: 5px;
