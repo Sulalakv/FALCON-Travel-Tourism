@@ -67,6 +67,14 @@ def packages_view(request):
     return render(request, 'packages.html', context)
 
 
+def gallery_view(request):
+    destinations = Destination.objects.all()
+    context = {
+        'destinations': destinations,
+    }
+    return render(request, 'gallery.html', context)
+
+
 def booking_view(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)

@@ -1,0 +1,1057 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo & Destination Gallery - FALCON{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ==========================================================================
+       GALLERY PAGE CUSTOM STYLES
+       ========================================================================== */
+    :root {
+        --gallery-primary: #40e0d0;
+        --gallery-primary-dark: #2ebaa8;
+        --gallery-dark: #0b3446;
+        --gallery-darker: #07222e;
+        --gallery-light: #f4f6f9;
+        --gallery-card-radius: 16px;
+    }
+
+    /* Scroll offset & smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+    }
+
+    /* Section scroll margins so fixed navbar doesn't overlap headings */
+    .gallery-hero,
+    .cube-showcase-section,
+    .photo-grid-section,
+    .gallery-cta-section,
+    .showcase-header,
+    .gallery-title,
+    .photo-grid-header {
+        scroll-margin-top: 110px;
+    }
+
+    /* Hero Banner */
+    .gallery-hero {
+        padding: 160px 0 65px 0;
+        background: linear-gradient(135deg, #07222e 0%, #0b3446 60%, #154b63 100%);
+        text-align: center;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gallery-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 80% 20%, rgba(64, 224, 208, 0.15), transparent 45%),
+                    radial-gradient(circle at 20% 80%, rgba(29, 131, 174, 0.2), transparent 50%);
+        pointer-events: none;
+    }
+
+    .gallery-badge {
+        display: inline-block;
+        color: var(--gallery-primary);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .gallery-title {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: 1px;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        margin-bottom: 16px;
+    }
+
+    .gallery-subtitle {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.05rem;
+        max-width: 680px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* 3D Cube Showcase Section */
+    .cube-showcase-section {
+        background: linear-gradient(180deg, #0b3446 0%, #07222e 100%);
+        padding: 95px 0 85px 0;
+        position: relative;
+        overflow: hidden;
+        scroll-margin-top: 100px;
+    }
+
+    .showcase-header {
+        text-align: center;
+        margin-bottom: 45px;
+        scroll-margin-top: 110px;
+    }
+
+    .showcase-header h2 {
+        color: #ffffff;
+        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .showcase-header p {
+        color: var(--gallery-primary);
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    .center-cube {
+        width: 90%;
+        max-width: 600px;
+        margin: 0 auto;
+        perspective: 1200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    .center-cube input[type="radio"] {
+        display: none;
+    }
+
+    .cube-card {
+        position: relative;
+        width: 320px;
+        height: 280px;
+        transform-style: preserve-3d;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        border-radius: var(--gallery-card-radius);
+        margin-bottom: 30px;
+    }
+
+    .cube-card img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--gallery-card-radius);
+        border: 2px solid rgba(64, 224, 208, 0.6);
+        backface-visibility: hidden;
+    }
+
+    .cube-card img:nth-child(1) {
+        transform: rotateX(-270deg) translateY(-140px);
+        transform-origin: top left;
+    }
+
+    .cube-card img:nth-child(2) {
+        transform: translateZ(140px);
+    }
+
+    .cube-card img:nth-child(3) {
+        transform: rotateX(-90deg) translateY(140px);
+        transform-origin: bottom center;
+    }
+
+    .cube-card img:nth-child(4) {
+        transform: rotateX(-180deg) translateY(280px) translateZ(140px);
+        transform-origin: bottom right;
+    }
+
+    #cube-tab-1:checked ~ .cube-card { transform: rotateX(-90deg); }
+    #cube-tab-2:checked ~ .cube-card { transform: rotateX(0deg); }
+    #cube-tab-3:checked ~ .cube-card { transform: rotateX(90deg); }
+    #cube-tab-4:checked ~ .cube-card { transform: rotateX(180deg); }
+
+    .cube-controls {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .cube-controls label {
+        width: 72px;
+        height: 60px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .cube-controls label img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.7);
+        opacity: 0.7;
+        transition: all 0.3s ease;
+    }
+
+    .cube-controls label:hover img {
+        filter: grayscale(0);
+        opacity: 1;
+    }
+
+    #cube-tab-1:checked ~ .cube-controls label:nth-child(1),
+    #cube-tab-2:checked ~ .cube-controls label:nth-child(2),
+    #cube-tab-3:checked ~ .cube-controls label:nth-child(3),
+    #cube-tab-4:checked ~ .cube-controls label:nth-child(4) {
+        border-color: var(--gallery-primary);
+        transform: scale(1.08);
+    }
+
+    #cube-tab-1:checked ~ .cube-controls label:nth-child(1) img,
+    #cube-tab-2:checked ~ .cube-controls label:nth-child(2) img,
+    #cube-tab-3:checked ~ .cube-controls label:nth-child(3) img,
+    #cube-tab-4:checked ~ .cube-controls label:nth-child(4) img {
+        filter: grayscale(0);
+        opacity: 1;
+    }
+
+    /* Photo Grid Section */
+    .photo-grid-section {
+        background-color: #f4f6f9;
+        padding: 95px 0 95px 0;
+        scroll-margin-top: 100px;
+    }
+
+    .photo-grid-header {
+        scroll-margin-top: 110px;
+    }
+
+    .filter-btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+    }
+
+    .filter-btn {
+        background: #ffffff;
+        color: #0b3446;
+        border: 1px solid rgba(11, 52, 70, 0.2);
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #0b3446;
+        color: var(--gallery-primary);
+        border-color: #0b3446;
+        box-shadow: 0 4px 15px rgba(11, 52, 70, 0.25);
+        transform: translateY(-2px);
+    }
+
+    /* Gallery Card Styling */
+    .gallery-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--gallery-card-radius);
+        background: #ffffff;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        cursor: pointer;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 35px rgba(11, 52, 70, 0.2);
+    }
+
+    .gallery-img-wrapper {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        border-radius: var(--gallery-card-radius);
+    }
+
+    .gallery-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-card:hover .gallery-img-wrapper img {
+        transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(7, 34, 46, 0.2) 0%, rgba(7, 34, 46, 0.85) 100%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .gallery-card:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-zoom-pill {
+        align-self: flex-end;
+        background: rgba(64, 224, 208, 0.9);
+        color: #07222e;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .gallery-zoom-pill:hover {
+        background: #ffffff;
+        color: #07222e;
+        transform: scale(1.1);
+    }
+
+    .gallery-meta h5 {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .gallery-meta p {
+        color: var(--gallery-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .gallery-category-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(11, 52, 70, 0.8);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--gallery-primary);
+        border: 1px solid rgba(64, 224, 208, 0.4);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        z-index: 2;
+    }
+
+    /* Lightbox Modal */
+    .gallery-modal .modal-content {
+        background: rgba(7, 34, 46, 0.96);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(64, 224, 208, 0.4);
+        border-radius: 20px;
+        color: #ffffff;
+    }
+
+    .gallery-modal-img {
+        max-height: 72vh;
+        width: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+    }
+
+    /* CTA Section - Seamless connection with footer */
+    .gallery-cta-section {
+        background: linear-gradient(135deg, #07222e 0%, #0b3446 100%);
+        padding: 85px 0;
+        text-align: center;
+        color: #ffffff;
+        border-top: 1px solid rgba(64, 224, 208, 0.2);
+        margin-bottom: 0 !important;
+        scroll-margin-top: 100px;
+    }
+
+    .gallery-cta-btn {
+        background-color: var(--gallery-primary);
+        color: #07222e;
+        font-weight: 700;
+        border-radius: 30px;
+        padding: 12px 35px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .gallery-cta-btn:hover {
+        background-color: #ffffff;
+        color: #07222e;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(64, 224, 208, 0.3);
+    }
+
+    .gallery-cta-btn-outline {
+        border: 2px solid var(--gallery-primary);
+        color: #ffffff;
+        font-weight: 700;
+        border-radius: 30px;
+        padding: 10px 32px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .gallery-cta-btn-outline:hover {
+        background-color: var(--gallery-primary);
+        color: #07222e;
+        transform: translateY(-2px);
+    }
+
+    /* Responsive Adjustments for Tablet & Mobile */
+    @media (max-width: 991px) {
+        .gallery-hero {
+            padding: 145px 0 55px 0;
+        }
+        .cube-showcase-section {
+            padding: 85px 0 75px 0;
+        }
+        .photo-grid-section {
+            padding: 85px 0 85px 0;
+        }
+        .gallery-cta-section {
+            padding: 75px 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        html {
+            scroll-padding-top: 95px;
+        }
+        .gallery-hero,
+        .cube-showcase-section,
+        .photo-grid-section,
+        .gallery-cta-section,
+        .showcase-header,
+        .gallery-title,
+        .photo-grid-header {
+            scroll-margin-top: 95px;
+        }
+        .gallery-hero {
+            padding: 135px 0 50px 0;
+        }
+        .showcase-header {
+            margin-bottom: 35px;
+        }
+        .cube-showcase-section {
+            padding: 75px 0 65px 0;
+        }
+        .photo-grid-section {
+            padding: 75px 0 75px 0;
+        }
+        .filter-btn-group {
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+        }
+        .gallery-img-wrapper {
+            height: 220px;
+        }
+        .gallery-cta-section {
+            padding: 65px 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .cube-card {
+            width: 270px;
+            height: 230px;
+        }
+        .cube-card img:nth-child(1) { transform: rotateX(-270deg) translateY(-115px); }
+        .cube-card img:nth-child(2) { transform: translateZ(115px); }
+        .cube-card img:nth-child(3) { transform: rotateX(-90deg) translateY(115px); }
+        .cube-card img:nth-child(4) { transform: rotateX(-180deg) translateY(230px) translateZ(115px); }
+        .cube-controls {
+            gap: 8px;
+        }
+        .cube-controls label {
+            width: 58px;
+            height: 48px;
+        }
+        .gallery-img-wrapper {
+            height: 200px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Gallery Hero Banner -->
+<div class="gallery-hero">
+    <div class="container">
+        <span class="gallery-badge">DESTINATION SHOWCASE</span>
+        <h1 class="gallery-title">PHOTO & DESTINATION GALLERY</h1>
+        <p class="gallery-subtitle">Immerse yourself in breathtaking panoramas, iconic landmarks, and world-class wonders captured by our explorers across the globe.</p>
+    </div>
+</div>
+
+<!-- 3D Interactive Cube Showcase Section -->
+<section class="cube-showcase-section" id="cube-showcase">
+    <div class="container">
+        <div class="showcase-header">
+            <h2>3D INTERACTIVE HIGHLIGHTS</h2>
+            <p>Select any thumbnail below to spin the showcase cube</p>
+        </div>
+
+        <div class="center-cube">
+            <input type="radio" checked name="cube-active" id="cube-tab-1">
+            <input type="radio" name="cube-active" id="cube-tab-2">
+            <input type="radio" name="cube-active" id="cube-tab-3">
+            <input type="radio" name="cube-active" id="cube-tab-4">
+
+            <div class="cube-card">
+                <img src="{% static 'public/box1.jpg' %}" alt="Greece - Santorini Panorama">
+                <img src="{% static 'public/box2.jpg' %}" alt="London - Westminster Architecture">
+                <img src="{% static 'public/box3.jpg' %}" alt="Maldives - Azure Overwater Retreat">
+                <img src="{% static 'public/box4.jpg' %}" alt="Paris - Eiffel Tower Skyline">
+            </div>
+
+            <div class="cube-controls">
+                <label for="cube-tab-1" title="Greece"><img src="{% static 'public/box1.jpg' %}" alt="Greece thumbnail"></label>
+                <label for="cube-tab-2" title="London"><img src="{% static 'public/box2.jpg' %}" alt="London thumbnail"></label>
+                <label for="cube-tab-3" title="Maldives"><img src="{% static 'public/box3.jpg' %}" alt="Maldives thumbnail"></label>
+                <label for="cube-tab-4" title="Paris"><img src="{% static 'public/box4.jpg' %}" alt="Paris thumbnail"></label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filterable Photo Grid Section -->
+<section class="photo-grid-section" id="photo-grid">
+    <div class="container">
+        <div class="photo-grid-header text-center mb-4">
+            <h6 class="text-info text-uppercase fw-bold tracking-wide">CURATED PHOTOGRAPHY</h6>
+            <h2 class="display-6 fw-bold text-dark">Explore Our Global Album</h2>
+            <p class="text-muted">Browse destinations by theme or explore our complete visual archive</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-btn-group">
+            <button class="filter-btn active" data-filter="all">All Photos (20)</button>
+            <button class="filter-btn" data-filter="destinations">Destinations & Beaches</button>
+            <button class="filter-btn" data-filter="landmarks">Landmarks & Heritage</button>
+            <button class="filter-btn" data-filter="nature">Nature & Adventure</button>
+        </div>
+
+        <!-- Grid of Photo Cards -->
+        <div class="row g-4" id="galleryGrid">
+            <!-- 1 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p1.jpg' %}" data-img-title="Turquoise Lagoon Retreat" data-img-loc="Maldives" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/p1.jpg' %}" alt="Turquoise Lagoon Retreat" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Turquoise Lagoon Retreat</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Maldives</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/box1.jpg' %}" data-img-title="Santorini Cliffside" data-img-loc="Greece" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/box1.jpg' %}" alt="Santorini Cliffside" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Santorini Cliffside</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Greece</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/box2.jpg' %}" data-img-title="Historic Westminster" data-img-loc="London, UK" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/box2.jpg' %}" alt="Historic Westminster" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Historic Westminster</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>London, UK</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/box3.jpg' %}" data-img-title="Overwater Villas" data-img-loc="Maldives" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/box3.jpg' %}" alt="Overwater Villas" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Overwater Villas</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Maldives</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/box4.jpg' %}" data-img-title="Eiffel Tower Vista" data-img-loc="Paris, France" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/box4.jpg' %}" alt="Eiffel Tower Vista" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Eiffel Tower Vista</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Paris, France</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="nature">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p21.jpg' %}" data-img-title="Mountain Ridge Expedition" data-img-loc="Swiss Alps" data-img-cat="Nature">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Nature</span>
+                        <img src="{% static 'public/p21.jpg' %}" alt="Mountain Ridge Expedition" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Mountain Ridge Expedition</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Swiss Alps</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p31.jpg' %}" data-img-title="Classical Heritage" data-img-loc="Florence, Italy" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/p31.jpg' %}" alt="Classical Heritage" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Classical Heritage</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Florence, Italy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p4.jpg' %}" data-img-title="Coastal Harbor & Sails" data-img-loc="Mediterranean Coast" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/p4.jpg' %}" alt="Coastal Harbor & Sails" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Coastal Harbor & Sails</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Mediterranean Coast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="nature">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p5.jpg' %}" data-img-title="Alpine Glacial Waters" data-img-loc="Tyrol, Austria" data-img-cat="Nature">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Nature</span>
+                        <img src="{% static 'public/p5.jpg' %}" alt="Alpine Glacial Waters" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Alpine Glacial Waters</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Tyrol, Austria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p6.jpg' %}" data-img-title="Metropolis Lights" data-img-loc="Tokyo, Japan" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/p6.jpg' %}" alt="Metropolis Lights" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Metropolis Lights</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Tokyo, Japan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="nature">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p7.jpg' %}" data-img-title="Golden Dunes Sunset" data-img-loc="Dubai Desert" data-img-cat="Nature">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Nature</span>
+                        <img src="{% static 'public/p7.jpg' %}" alt="Golden Dunes Sunset" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Golden Dunes Sunset</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Dubai Desert</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p8.jpg' %}" data-img-title="Tropical Shoreline" data-img-loc="Bali, Indonesia" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/p8.jpg' %}" alt="Tropical Shoreline" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Tropical Shoreline</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Bali, Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="nature">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p9.jpg' %}" data-img-title="Rainforest Sanctuary" data-img-loc="Costa Rica" data-img-cat="Nature">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Nature</span>
+                        <img src="{% static 'public/p9.jpg' %}" alt="Rainforest Sanctuary" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Rainforest Sanctuary</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Costa Rica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/p10.jpg' %}" data-img-title="Ancient Citadel Ruins" data-img-loc="Athens, Greece" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/p10.jpg' %}" alt="Ancient Citadel Ruins" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Ancient Citadel Ruins</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Athens, Greece</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/bangkok.jpg' %}" data-img-title="Grand Temple Horizons" data-img-loc="Bangkok, Thailand" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/bangkok.jpg' %}" alt="Grand Temple Horizons" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Grand Temple Horizons</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Bangkok, Thailand</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/hallstatt-3609863_1280.jpg' %}" data-img-title="Hallstatt Lakeside Village" data-img-loc="Hallstatt, Austria" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/hallstatt-3609863_1280.jpg' %}" alt="Hallstatt Lakeside Village" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Hallstatt Lakeside Village</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Hallstatt, Austria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 17 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/thailand.jpg' %}" data-img-title="Emerald Coast of Phuket" data-img-loc="Phuket, Thailand" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/thailand.jpg' %}" alt="Emerald Coast of Phuket" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Emerald Coast of Phuket</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Phuket, Thailand</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 18 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="nature">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/mountains-190055_1280.jpg' %}" data-img-title="Majestic Summit Ridge" data-img-loc="Alpine Highlands" data-img-cat="Nature">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Nature</span>
+                        <img src="{% static 'public/mountains-190055_1280.jpg' %}" alt="Majestic Summit Ridge" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Majestic Summit Ridge</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Alpine Highlands</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 19 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="landmarks">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/australia.jpg' %}" data-img-title="Sydney Harbor Panorama" data-img-loc="Sydney, Australia" data-img-cat="Landmarks">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Landmarks</span>
+                        <img src="{% static 'public/australia.jpg' %}" alt="Sydney Harbor Panorama" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Sydney Harbor Panorama</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Sydney, Australia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20 -->
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 gallery-item" data-category="destinations">
+                <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img-src="{% static 'public/island-3542290_1280.jpg' %}" data-img-title="Polynesian Atoll Hideaway" data-img-loc="Bora Bora, Polynesia" data-img-cat="Destinations">
+                    <div class="gallery-img-wrapper">
+                        <span class="gallery-category-badge">Destinations</span>
+                        <img src="{% static 'public/island-3542290_1280.jpg' %}" alt="Polynesian Atoll Hideaway" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-zoom-pill">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <div class="gallery-meta">
+                                <h5>Polynesian Atoll Hideaway</h5>
+                                <p><i class="fa-solid fa-location-dot me-1"></i>Bora Bora, Polynesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="gallery-cta-section" id="gallery-cta">
+    <div class="container text-center">
+        <h2 class="display-6 fw-bold mb-3">Ready to Create Your Own Travel Memories?</h2>
+        <p class="text-light lead mx-auto mb-4" style="max-width: 650px;">Choose from our exclusive, hand-crafted packages or book a personalized tour with Falcon today.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'packages' %}" class="gallery-cta-btn shadow"><i class="fa-solid fa-box-open"></i>Explore Packages</a>
+            <a href="{% url 'booking' %}" class="gallery-cta-btn-outline"><i class="fa-solid fa-calendar-days"></i>Book A Tour</a>
+        </div>
+    </div>
+</section>
+
+<!-- Full-Size Lightbox Modal -->
+<div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <div>
+                    <span id="modalCategory" class="badge rounded-pill bg-info text-dark fw-bold mb-1">Destinations</span>
+                    <h5 class="modal-title fw-bold text-white" id="galleryModalLabel">Destination Preview</h5>
+                    <p id="modalLocation" class="text-info small mb-0"><i class="fa-solid fa-location-dot me-1"></i>Location</p>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-3">
+                <img src="" id="modalImg" class="gallery-modal-img img-fluid shadow" alt="Full Preview">
+            </div>
+            <div class="modal-footer border-0 pt-0 justify-content-between">
+                <a href="{% url 'booking' %}" class="btn btn-sm btn-info rounded-pill px-3 py-1 fw-bold text-dark">
+                    <i class="fa-solid fa-plane-departure me-1"></i>Book This Destination
+                </a>
+                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Modal image preview populator
+        const galleryModal = document.getElementById('galleryModal');
+        if (galleryModal) {
+            galleryModal.addEventListener('show.bs.modal', function (event) {
+                const card = event.relatedTarget;
+                if (!card) return;
+
+                const imgSrc = card.getAttribute('data-img-src') || '';
+                const imgTitle = card.getAttribute('data-img-title') || 'Destination Preview';
+                const imgLoc = card.getAttribute('data-img-loc') || '';
+                const imgCat = card.getAttribute('data-img-cat') || 'Destinations';
+
+                const modalImg = document.getElementById('modalImg');
+                const modalLabel = document.getElementById('galleryModalLabel');
+                const modalLocation = document.getElementById('modalLocation');
+                const modalCategory = document.getElementById('modalCategory');
+
+                if (modalImg) {
+                    modalImg.src = imgSrc;
+                    modalImg.alt = imgTitle;
+                }
+                if (modalLabel) {
+                    modalLabel.textContent = imgTitle;
+                }
+                if (modalLocation) {
+                    modalLocation.innerHTML = '<i class="fa-solid fa-location-dot me-1"></i>' + imgLoc;
+                }
+                if (modalCategory) {
+                    modalCategory.textContent = imgCat;
+                }
+            });
+        }
+
+        // Category filter logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                galleryItems.forEach(function (item) {
+                    const itemCat = item.getAttribute('data-category');
+                    if (filter === 'all' || itemCat === filter) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

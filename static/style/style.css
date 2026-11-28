@@ -207,12 +207,14 @@ a {
 }
 
 /* ==========================================================================
-   SHEET 2 - SEARCH & EXPLORE SECTION
+   SHEET 2 - SEARCH & EXPLORE SECTION (GLASSMORPHISM)
    ========================================================================== */
 .sheet2 {
     width: 100%;
-    padding: 60px 20px;
-    background: linear-gradient(135deg, #0b3446 0%, #154b63 50%, #1d83ae 100%);
+    padding: 80px 20px;
+    background: 
+        radial-gradient(circle at center, rgba(6, 26, 36, 0.35) 0%, rgba(4, 16, 24, 0.88) 100%),
+        url('../public/s2-bg3.png') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -220,104 +222,132 @@ a {
     overflow: hidden;
 }
 
-.sheet2::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url('../public/s2-bg.jpg') center/cover no-repeat;
-    opacity: 0.15;
-    pointer-events: none;
-}
-
 .location {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
 }
 
+/* Frosted Glass Outer Card */
 .location .box {
-    background: rgba(11, 52, 70, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(64, 224, 208, 0.35);
-    border-radius: var(--radius-lg);
-    padding: 40px 30px;
-    box-shadow: var(--shadow-lg);
+    background: rgba(14, 38, 49, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    padding: 28px 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
 
 .head2 {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .head2 h3 {
-    color: var(--primary);
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #4fd1c5;
+    font-size: clamp(0.85rem);
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .head2 h1 {
-    color: var(--white);
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .formwrapper form {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
     align-items: center;
     justify-content: center;
 }
 
+/* Input Wrapper for Embedded Icons */
+.input-group {
+    position: relative;
+    flex: 1 1 170px;
+    min-width: 160px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+}
+
+/* Translucent Dark Glass Inputs */
 .formwrapper .form-control {
-    flex: 1 1 200px;
-    min-width: 180px;
-    height: 52px;
-    padding: 10px 18px;
-    border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.95);
-    color: #111111;
-    font-size: 0.95rem;
+    width: 100%;
+    height: 46px;
+    padding: 10px 18px 10px 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
     outline: none;
-    transition: var(--transition);
+    transition: all 0.25s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.formwrapper .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Fix dropdown option text readability in browsers */
+.formwrapper select.form-control option {
+    background-color: #0b2532;
+    color: #ffffff;
+}
+
+/* Custom Dropdown Arrow for Select Elements */
+.formwrapper select.form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
 }
 
 .formwrapper .form-control:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(64, 224, 208, 0.3);
-    background: #ffffff;
+    border-color: #4fd1c5;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.2);
 }
 
+/* Glowing Teal CTA Button */
 .btn2 {
-    flex: 1 1 160px;
-    min-width: 160px;
-    height: 52px;
-    background: var(--primary);
-    color: var(--dark-blue);
-    font-size: 1rem;
+    flex: 0 1 145px;
+    min-width: 140px;
+    height: 46px;
+    background: #4fd1c5;
+    color: #08232e;
+    font-size: 0.95rem;
     font-weight: 700;
     border: none;
-    border-radius: var(--radius-sm);
+    border-radius: 12px;
     cursor: pointer;
-    transition: var(--transition);
-    box-shadow: 0 4px 12px rgba(64, 224, 208, 0.3);
+    transition: all 0.25s ease;
+    box-shadow: 0 0 24px rgba(79, 209, 197, 0.45);
 }
 
 .btn2:hover {
-    background: #ffffff;
-    color: var(--dark-blue);
+    background: #68e3d7;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 32px rgba(79, 209, 197, 0.65);
 }
 
 /* ==========================================================================
@@ -459,284 +489,930 @@ a {
 .img-4 { background-image: url('../public/hallstatt-3609863_1280.jpg'); }
 .img-5 { background-image: url('../public/sunrise-1014713_1280.jpg'); }
 
-/* ==========================================================================
-   SHEET 4 - POPULAR DESTINATIONS CAROUSEL
-   ========================================================================== */
+
+
+
+/* =========================================================
+   SHEET 4 - POPULAR DESTINATIONS (TOPO BG + GLASS CARDS)
+   ========================================================= */
+
 .sheet4 {
     width: 100%;
-    padding: 80px 0;
-    background: linear-gradient(135deg, #1d83ae 0%, #154b63 50%, #0b3446 100%);
+    min-height: 700px;
+    padding: 75px 0;
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
+    background-color: #05263B;
+    background-image:
+        radial-gradient(circle at 72% 52%, rgba(56, 189, 210, 0.12), transparent 42%),
+        radial-gradient(circle at 20% 35%, rgba(14, 95, 130, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 85%, rgba(20, 110, 135, 0.22), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%235ce6d6' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 90 40, 190 210, 320 130 C 440 55, 520 170, 650 110'/%3E%3Cpath d='M-50 190 C 110 110, 200 270, 340 190 C 460 120, 530 230, 650 175'/%3E%3Cpath d='M-50 280 C 130 210, 220 340, 360 270 C 470 215, 540 310, 650 260'/%3E%3Cpath d='M-50 390 C 100 320, 240 450, 390 360 C 490 300, 560 400, 650 355'/%3E%3Cpath d='M-50 490 C 120 430, 250 550, 410 470 C 510 420, 570 500, 650 465'/%3E%3Ccircle cx='460' cy='140' r='75'/%3E%3Ccircle cx='460' cy='140' r='115'/%3E%3Ccircle cx='140' cy='430' r='85'/%3E%3Ccircle cx='140' cy='430' r='130'/%3E%3C/g%3E%3Cg fill='%239ff7ec'%3E%3Ccircle cx='85' cy='95' r='1.5' fill-opacity='0.35'/%3E%3Ccircle cx='210' cy='65' r='1' fill-opacity='0.25'/%3E%3Ccircle cx='520' cy='85' r='1.6' fill-opacity='0.3'/%3E%3Ccircle cx='565' cy='240' r='1.2' fill-opacity='0.25'/%3E%3Ccircle cx='390' cy='510' r='1.5' fill-opacity='0.3'/%3E%3Ccircle cx='120' cy='540' r='1.2' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #0b394a 0%, #082b3a 52%, #051e29 100%);
+    background-size: cover, cover, cover, 600px 600px, cover;
+    background-position: center, center, center, center, center;
 }
 
 .destination {
-    width: 90%;
-    max-width: 1200px;
+    width: 92%;
+    max-width: 1380px;
     margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
 }
 
-.destination h2 {
+/* SECTION HEADING */
+.destination > h2 {
     text-align: center;
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #ffffff;
+    font-size: clamp(1.75rem, 3.2vw, 2.7rem);
     font-weight: 800;
-    color: var(--white);
-    letter-spacing: 2px;
-    margin-bottom: 40px;
+    letter-spacing: 8px;
     text-transform: uppercase;
+    margin: 0 0 60px;
 }
 
+.destination > h2::after {
+    content: "";
+    display: block;
+    width: 170px;
+    height: 2px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, transparent, #45e3d0, transparent);
+    box-shadow: 0 0 14px rgba(69, 227, 208, 0.85);
+}
+
+/* MAIN 2-COLUMN GRID */
 .s4__container {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
     align-items: center;
+    gap: 24px;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
 }
 
-@media (min-width: 992px) {
-    .s4__container {
-        grid-template-columns: 4fr 6fr;
-        gap: 50px;
-    }
-}
+/* =========================================================
+   LEFT TEXT COLUMN
+   ========================================================= */
 
 .s4__data {
-    color: var(--white);
+    width: 100%;
+    max-width: 490px;
+    min-width: 0;
+    position: relative;
+    z-index: 10;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    color: #ffffff;
+}
+
+.s4__eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #45e3d0;
+    margin-bottom: 14px;
 }
 
 .s4__title {
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-size: clamp(2.4rem, 3.8vw, 3.6rem);
     font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 15px;
-    color: var(--white);
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0 0 22px;
+}
+
+.s4__title-accent {
+    display: inline-block;
+    font-family: Georgia, "Playfair Display", "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #45e3d0;
+    letter-spacing: 0.5px;
 }
 
 .s4__description {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 25px;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.86);
+    margin: 0 0 32px;
+}
+
+.s4__highlight {
+    color: #45e3d0;
+    font-weight: 600;
+}
+
+/* BUTTON GROUP */
+.s4__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
 }
 
 .s4__btn {
-    display: inline-block;
-    background-color: var(--primary);
-    color: var(--dark-blue);
-    padding: 12px 32px;
-    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
     font-weight: 700;
-    border-radius: 30px;
-    box-shadow: 0 4px 15px rgba(64, 224, 208, 0.3);
-    transition: var(--transition);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.s4__btn:hover {
-    background-color: var(--white);
-    color: var(--dark-blue);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4);
+.s4__btn--primary {
+    background: #45e3d0;
+    color: #062b38;
+    box-shadow: 0 10px 28px rgba(69, 227, 208, 0.35);
 }
+
+.s4__btn--primary:hover {
+    background: #ffffff;
+    color: #062b38;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(69, 227, 208, 0.5);
+}
+
+.s4__btn--outline {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.s4__btn--outline:hover {
+    border-color: #45e3d0;
+    color: #45e3d0;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   RIGHT CASCADING GLASS CARD DECK
+   ========================================================= */
 
 .s4__images {
     width: 100%;
-    overflow: hidden;
+    min-width: 0;
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }
 
 .s4__swiper {
     width: 100%;
-    padding: 20px 0 40px 0;
-    overflow: hidden;
+    height: 465px;
+    position: relative;
+    overflow: visible !important;
 }
 
-.s4__article {
-    width: 240px;
-    height: 330px;
-    border-radius: var(--radius-md);
+.s4__swiper .swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+}
+
+/* Base slide state with frosted glass outer frame */
+.s4__swiper .swiper-slide {
+    position: absolute !important;
+    top: 50%;
+    left: 26%;
+    width: 268px !important;
+    height: 396px;
+    padding: 8px; /* Creates the visible frosted glass border frame around the photo */
+    box-sizing: border-box;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    transition: transform 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.82);
+    z-index: 1;
+
+    /* True frosted glass frame */
+    background: linear-gradient(
+        145deg,
+        rgba(220, 252, 255, 0.26) 0%,
+        rgba(110, 210, 225, 0.12) 50%,
+        rgba(12, 54, 70, 0.35) 100%
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(205, 252, 255, 0.48);
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(69, 227, 208, 0.25);
+
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        box-shadow 0.55s ease,
+        border-color 0.4s ease;
+}
+
+/* Glossy glass light-sheen overlay across each card */
+.s4__swiper .swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(200, 248, 255, 0.14) 32%,
+        rgba(255, 255, 255, 0.0) 58%,
+        rgba(8, 36, 48, 0.28) 100%
+    );
+    transition: opacity 0.45s ease;
 }
 
 .s4__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: var(--radius-md);
-    transition: transform 0.5s ease;
+    display: block;
+    border-radius: 15px; /* Fits neatly inside the 8px glass frame */
 }
 
-.s4__article:hover .s4__img {
-    transform: scale(1.06);
+/* FRONT FEATURED CARD */
+.s4__swiper .swiper-slide.is-front {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 5;
+    transform: translate(-50%, -50%) scale(1);
+    border-color: rgba(215, 255, 252, 0.72);
+    box-shadow:
+        0 14px 0 -6px rgba(175, 240, 245, 0.24),
+        0 28px 58px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(69, 227, 208, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
 }
 
-/* ==========================================================================
-   SHEET 5 - 3D CUBE & GALLERY SECTION
-   ========================================================================== */
-.sheet5 {
-    width: 100%;
-    padding: 80px 0;
-    background: linear-gradient(180deg, #0b3446 0%, #07222e 100%);
-    position: relative;
-    overflow: hidden;
+.s4__swiper .swiper-slide.is-front::after {
+    opacity: 0.75;
 }
 
-#gallary-hd {
-    text-align: center;
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: 2px;
-    margin-bottom: 50px;
-    text-transform: uppercase;
+/* SECOND CARD (Stronger frosted glass haze + stepped right) */
+.s4__swiper .swiper-slide.is-second {
+    opacity: 0.96;
+    pointer-events: auto;
+    z-index: 4;
+    transform: translate(28%, -47%) scale(0.9);
+    border-color: rgba(205, 252, 255, 0.55);
+    box-shadow:
+        0 22px 46px rgba(0, 0, 0, 0.46),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+        inset 0 0 28px rgba(180, 245, 255, 0.24);
 }
 
-/* 3D Interactive Showcase */
-.center {
-    width: 90%;
-    max-width: 650px;
-    margin: 0 auto 70px auto;
-    perspective: 1200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
+.s4__swiper .swiper-slide.is-second::after {
+    opacity: 1;
+    backdrop-filter: blur(0.8px);
+    -webkit-backdrop-filter: blur(0.8px);
+    background: linear-gradient(
+        135deg,
+        rgba(215, 250, 255, 0.22) 0%,
+        rgba(130, 215, 235, 0.10) 50%,
+        rgba(10, 42, 56, 0.25) 100%
+    );
 }
 
-.center input[type="radio"] {
-    display: none;
+/* THIRD CARD (Deepest frosted glass sheen + slight tilt) */
+.s4__swiper .swiper-slide.is-third {
+    opacity: 0.92;
+    pointer-events: auto;
+    z-index: 3;
+    transform: translate(98%, -45%) scale(0.84) rotate(2.5deg);
+    border-color: rgba(205, 252, 255, 0.5);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.44),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.5),
+        inset 0 0 32px rgba(180, 245, 255, 0.28);
 }
 
-.center .s5-imgcard {
-    position: relative;
-    width: 320px;
-    height: 280px;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    border-radius: var(--radius-md);
-    margin-bottom: 25px;
+.s4__swiper .swiper-slide.is-third::after {
+    opacity: 1;
+    backdrop-filter: blur(1.2px);
+    -webkit-backdrop-filter: blur(1.2px);
+    background: linear-gradient(
+        140deg,
+        rgba(215, 250, 255, 0.26) 0%,
+        rgba(115, 205, 230, 0.12) 55%,
+        rgba(8, 36, 48, 0.28) 100%
+    );
 }
 
-.s5-imgcard img {
+/* FROSTED LOCATION PILL AT BOTTOM OF EACH CARD */
+.s4__badge {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: var(--radius-md);
-    border: 2px solid rgba(64, 224, 208, 0.5);
-    backface-visibility: hidden;
-}
-
-.s5-imgcard img:nth-child(1) {
-    transform: rotateX(-270deg) translateY(-140px);
-    transform-origin: top left;
-}
-
-.s5-imgcard img:nth-child(2) {
-    transform: translateZ(140px);
-}
-
-.s5-imgcard img:nth-child(3) {
-    transform: rotateX(-90deg) translateY(140px);
-    transform-origin: bottom center;
-}
-
-.s5-imgcard img:nth-child(4) {
-    transform: rotateX(-180deg) translateY(280px) translateZ(140px);
-    transform-origin: bottom right;
-}
-
-#tab-1:checked ~ .s5-imgcard { transform: rotateX(-90deg); }
-#tab-2:checked ~ .s5-imgcard { transform: rotateX(0deg); }
-#tab-3:checked ~ .s5-imgcard { transform: rotateX(90deg); }
-#tab-4:checked ~ .s5-imgcard { transform: rotateX(180deg); }
-
-.s5-sliders {
+    left: 18px;
+    right: 18px;
+    bottom: 20px;
+    z-index: 4;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(235, 249, 252, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 7px;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.s5-sliders label {
-    width: 70px;
-    height: 60px;
-    border-radius: var(--radius-sm);
+.s4__pin {
+    color: #0d7480;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.s4__badge-text {
+    color: #072836;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
     overflow: hidden;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: var(--transition);
-    box-shadow: var(--shadow-sm);
+    text-overflow: ellipsis;
 }
+/* =========================================================
+   TABLET & MOBILE RESPONSIVE
+   ========================================================= */
 
-.s5-sliders label img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(0.7);
-    opacity: 0.7;
-    transition: var(--transition);
-}
+@media (max-width: 991px) {
+    .s4__container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
 
-.s5-sliders label:hover img {
-    filter: grayscale(0);
-    opacity: 1;
-}
+    .s4__data {
+        max-width: 100%;
+        text-align: center;
+    }
 
-#tab-1:checked ~ .s5-sliders label:nth-child(1),
-#tab-2:checked ~ .s5-sliders label:nth-child(2),
-#tab-3:checked ~ .s5-sliders label:nth-child(3),
-#tab-4:checked ~ .s5-sliders label:nth-child(4) {
-    border-color: var(--primary);
-    transform: scale(1.08);
-}
+    .s4__actions {
+        justify-content: center;
+    }
 
-#tab-1:checked ~ .s5-sliders label:nth-child(1) img,
-#tab-2:checked ~ .s5-sliders label:nth-child(2) img,
-#tab-3:checked ~ .s5-sliders label:nth-child(3) img,
-#tab-4:checked ~ .s5-sliders label:nth-child(4) img {
-    filter: grayscale(0);
-    opacity: 1;
-}
+    .s4__swiper {
+        height: 410px;
+    }
 
-/* Honeycomb & Grid Gallery */
-.s5-wrapper {
-    width: 92%;
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 16px;
-    padding: 10px;
-}
-
-@media (min-width: 768px) {
-    .s5-wrapper {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 20px;
+    .s4__swiper .swiper-slide {
+        left: 34%;
+        width: 235px !important;
+        height: 350px;
     }
 }
 
-.img-wrapp {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(64, 224, 208, 0.3);
-    box-shadow: var(--shadow-md);
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    cursor: pointer;
+@media (max-width: 576px) {
+    .destination > h2 {
+        letter-spacing: 4px;
+        margin-bottom: 36px;
+    }
+
+    .s4__swiper {
+        height: 360px;
+    }
+
+    .s4__swiper .swiper-slide {
+        left: 38%;
+        width: 205px !important;
+        height: 310px;
+    }
+
+    .s4__swiper .swiper-slide.is-second {
+        transform: translate(18%, -47%) scale(0.88);
+    }
+
+    .s4__swiper .swiper-slide.is-third {
+        transform: translate(65%, -45%) scale(0.8) rotate(2deg);
+    }
 }
 
-.img-wrapp:hover {
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 12px 25px rgba(64, 224, 208, 0.3);
-    border-color: var(--primary);
+
+/* ==========================================================================
+   SHEET 5 -  GALLERY SECTION
+   ========================================================================== */
+/* ==========================================================
+   CURATED TRAVEL MOMENTS - HOMEPAGE GALLERY
+   ========================================================== */
+
+.travel-moments {
+    width: 100%;
+    min-height: 720px;
+    position: relative;
+    overflow: hidden;
+
+    padding: 90px 4%;
+    box-sizing: border-box;
+
+    background:
+    radial-gradient(
+        ellipse at 75% 35%,
+        rgba(35, 220, 200, 0.16),
+        transparent 38%
+    ),
+    radial-gradient(
+        ellipse at 15% 75%,
+        rgba(0, 200, 220, 0.18),
+        transparent 42%
+    ),
+    radial-gradient(
+        ellipse at 50% 100%,
+        rgba(15, 110, 150, 0.15),
+        transparent 45%
+    ),
+    linear-gradient(
+        135deg,
+        #052c3b 0%,
+        #07394b 40%,
+        #06283d 75%,
+        #041e32 100%
+    );
+
+    isolation: isolate;
+}
+
+/* ==========================================================
+   AMBIENT LIGHT EFFECTS
+   ========================================================== */
+
+.travel-moments::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(64, 224, 208, 0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(0, 180, 220, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 45% 50%,
+            rgba(20, 130, 170, 0.05),
+            transparent 50%
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+/* ==========================================================
+   MAIN CONTAINER
+   ========================================================== */
+
+.travel-moments__container {
+    width: 100%;
+    max-width: 1650px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 34% 66%;
+
+    align-items: center;
+    gap: 30px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================================
+   LEFT CONTENT
+   ========================================================== */
+
+.travel-moments__content {
+    color: #ffffff;
+    padding: 20px 0;
+
+    position: relative;
+    z-index: 3;
+}
+
+
+/* Eyebrow */
+
+.travel-moments__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: #40e0d0;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 28px;
+}
+
+
+/* Camera icon */
+
+.travel-moments__icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    color: #40e0d0;
+    font-size: 22px;
+
+    border: 1px solid rgba(64, 224, 208, 0.7);
+
+    background: rgba(64, 224, 208, 0.08);
+
+    box-shadow:
+        0 0 15px rgba(64, 224, 208, 0.18),
+        inset 0 0 15px rgba(64, 224, 208, 0.08);
+}
+
+
+/* Main heading */
+
+.travel-moments__title {
+    margin: 0 0 28px;
+
+    font-size: clamp(3.5rem, 5vw, 6rem);
+    font-weight: 900;
+
+    line-height: 0.98;
+    letter-spacing: -2px;
+
+    color: #ffffff;
+}
+
+
+/* Highlighted heading */
+
+.travel-moments__title span {
+    display: block;
+
+    color: #40e0d0;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+
+    text-shadow:
+        0 0 20px rgba(64, 224, 208, 0.15);
+}
+
+
+/* Description */
+
+.travel-moments__description {
+    max-width: 430px;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 18px;
+    line-height: 1.65;
+
+    margin: 0 0 32px;
+}
+
+
+/* Button */
+
+.travel-moments__button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 18px 30px;
+
+    border-radius: 50px;
+
+    background: #40e0d0;
+    color: #073747;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 0 25px rgba(64, 224, 208, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.travel-moments__button:hover {
+    transform: translateY(-4px);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 35px rgba(64, 224, 208, 0.45);
+
+    color: #073747;
+}
+
+
+.travel-moments__button span {
+    font-size: 22px;
+}
+
+
+/* ==========================================================
+   BENTO IMAGE GRID - FINAL 6 IMAGE LAYOUT
+   ========================================================== */
+
+.travel-moments__grid {
+    width: 100%;
+    height: 480px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+
+    grid-template-rows: 1fr 1fr 1fr;
+
+    gap: 15px;
+
+    position: relative;
+    margin-top: 50px;
+}
+
+
+/* ==========================================================
+   IMAGE CARDS
+   ========================================================== */
+
+.travel-photo {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(64, 224, 208, 0.3);
+
+    background: #0b394b;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+.travel-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+
+/* Hover */
+
+.travel-photo:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(64, 224, 208, 0.8);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35),
+        0 0 20px rgba(64, 224, 208, 0.15);
+
     z-index: 5;
 }
 
+
+.travel-photo:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ==========================================================
+   SIX IMAGE POSITIONS
+   ========================================================== */
+
+
+/* IMAGE 1 - LARGE LEFT */
+
+.travel-photo--large {
+    grid-column: 1;
+    grid-row: 1 / 4;
+}
+
+
+/* IMAGE 2 - TOP CENTER WIDE */
+
+.travel-photo--top {
+    grid-column: 2 / 4;
+    grid-row: 1;
+}
+
+
+/* IMAGE 3 - TALL RIGHT */
+
+.travel-photo--right {
+    grid-column: 4;
+    grid-row: 1 / 4;
+}
+
+
+/* IMAGE 4 - CENTER LEFT BOTTOM */
+
+.travel-photo--middle {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+/* IMAGE 5 - CENTER RIGHT BOTTOM */
+
+.travel-photo--small {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+
+/* IMAGE 6 - WIDE BOTTOM CENTER */
+
+.travel-photo--bottom {
+    grid-column: 2 / 4;
+    grid-row: 3;
+}
+
+/* ==========================================================
+   CURATED TRAVEL MOMENTS - BACKGROUND
+   ========================================================== */
+
+.travel-moments {
+    width: 100%;
+    min-height: 720px;
+    position: relative;
+    overflow: hidden;
+
+    padding: 90px 4%;
+    box-sizing: border-box;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 20, 35, 0.38),
+            rgba(2, 20, 35, 0.38)
+        ),
+        url("/static/public/gallery-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    isolation: isolate;
+}
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .travel-moments {
+        padding: 70px 4%;
+    }
+
+    .travel-moments__container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .travel-moments__content {
+        max-width: 700px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .travel-moments__eyebrow {
+        justify-content: center;
+    }
+
+    .travel-moments__description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .travel-moments__grid {
+        max-width: 850px;
+        margin: 0 auto;
+
+        height: 500px;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    .travel-moments__grid {
+        height: 420px;
+
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 100px;
+
+        gap: 10px;
+    }
+
+    .travel-photo {
+        border-radius: 17px;
+    }
+
+    .travel-photo--large {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .travel-photo--top {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .travel-photo--right {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .travel-photo--middle,
+    .travel-photo--small {
+        display: none;
+    }
+
+    .travel-photo--bottom {
+        grid-column: 1 / 3;
+        grid-row: 3;
+        height: 100px;
+    }
+}
+
+
+/* Small mobile */
+
+@media (max-width: 400px) {
+
+    .travel-moments__title {
+        font-size: 2.8rem;
+    }
+
+    .travel-moments__grid {
+        height: 330px;
+    }
+
+    .travel-moments__button {
+        padding: 15px 25px;
+        font-size: 15px;
+    }
+}
 /* ==========================================================================
    SHEET 6 - SERVICES SECTION
    ========================================================================= */

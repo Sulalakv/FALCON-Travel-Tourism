@@ -8,13 +8,17 @@
     <link rel="stylesheet" href="{% static 'style/swiper-bundle.min.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="{% static 'style/home-hero.css' %}">
+    <link rel="stylesheet" href="{% static 'style/home-packages.css' %}">
+    
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/min/tiny-slider.js"></script>
 {% endblock %}
 
 {% block content %}
     <!-- sheet1 (Hero Video Banner) -->
-    <div class="sheet1">
+
+    <!-- <div class="sheet1">
         <div class="back-video">
             <video src="{% static 'public/Project 3.mp4' %}" class="video1" id="video1" autoplay muted></video>
             <video src="{% static 'public/project2.mp4' %}" class="video2" id="video2" autoplay muted></video>
@@ -31,21 +35,112 @@
                 <a href="{% url 'booking' %}" class="btn hero-btn-outline">Book Now</a>
             </div>
         </div>
-    </div>
+    </div> -->
 
-    <!-- sheet2 (Search Form Section) -->
-    <div class="sheet2">
-        <div class="location">
-            <div class="box">
-                <div class="head2">
-                    <h3>Explore Now</h3>
-                    <h1>Find Your Destination</h1>
+
+    <!-- NEW STATIC HERO -->
+<section class="home-hero">
+    <div class="hero-container">
+
+        <!-- LEFT CONTENT -->
+        <div class="hero-content">
+
+            <p class="hero-tagline">
+                ✈ DISCOVER YOUR NEXT ADVENTURE
+            </p>
+
+            <h1 class="hero-title">
+                Explore The<br>
+                <span class="hero-highlight">Beautiful</span><br>
+                World
+            </h1>
+
+            <p class="hero-description">
+                Discover breathtaking destinations, unforgettable experiences,
+                and adventures that create memories for a lifetime.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'packages' %}" class="hero-btn-primary">
+                    Explore Packages
+                </a>
+
+                <a href="{% url 'booking' %}" class="hero-btn-secondary">
+                    Book Your Trip
+                </a>
+            </div>
+
+        </div>
+
+        <!-- RIGHT DESTINATION CARDS -->
+        <div class="hero-destinations">
+
+            <div class="hero-destination-card">
+                <img src="{% static 'public/munnar.jpg' %}" alt="Munnar">
+                <div class="hero-destination-label">
+                    <h3>Munnar</h3>
+                    <p>Kerala, India</p>
                 </div>
+            </div>
 
-                <div class="formwrapper">
-                    <form action="{% url 'home' %}#pakages" method="GET">
+            <div class="hero-destination-card">
+                <img src="{% static 'public/alleppey.jpg' %}" alt="Alleppey">
+                <div class="hero-destination-label">
+                    <h3>Alleppey</h3>
+                    <p>Kerala, India</p>
+                </div>
+            </div>
+
+            <div class="hero-destination-card">
+                <img src="{% static 'public/goa.jpg' %}" alt="Goa">
+                <div class="hero-destination-label">
+                    <h3>Goa</h3>
+                    <p>India</p>
+                </div>
+            </div>
+
+            <div class="hero-destination-card">
+                <img src="{% static 'public/hyderabad.jpg' %}" alt="Hyderabad">
+                <div class="hero-destination-label">
+                    <h3>Hyderabad</h3>
+                    <p>India</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- sheet2 (Search Form Section) -->
+<div class="sheet2">
+    <div class="location">
+        <div class="box">
+            <div class="head2">
+                <h3>Explore Now</h3>
+                <h1>Find Your Destination</h1>
+            </div>
+
+            <div class="formwrapper">
+                <form action="{% url 'home' %}#pakages" method="GET">
+                    <!-- Where to? -->
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
                         <input type="text" name="where_to" placeholder="Where to?" class="form-control" value="{{ search_where_to }}">
-                        
+                    </div>
+                    
+                    <!-- Destination Select -->
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
                         <select class="form-control" name="destination_select">
                             <option value="destination">Destination</option>
                             {% for dest in destinations %}
@@ -57,7 +152,14 @@
                             <option value="Paris">Paris</option>
                             {% endfor %}
                         </select>
+                    </div>
 
+                    <!-- Duration Select -->
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
                         <select class="form-control" name="duration">
                             <option value="duration">Duration</option>
                             <option value="day-1" {% if search_duration == 'day-1' %}selected{% endif %}>1- Day Tour</option>
@@ -65,134 +167,272 @@
                             <option value="5-7 days" {% if search_duration == '5-7 days' %}selected{% endif %}>5-7 Days Tour</option>
                             <option value="7+ days" {% if search_duration == '7+ days' %}selected{% endif %}>7+ Days</option>
                         </select>
-                        <button type="submit" class="btn2">Search Now</button>
-                    </form>
-                </div>
+                    </div>
+
+                    <button type="submit" class="btn2">Search Now</button>
+                </form>
             </div>
         </div>
     </div>
+</div>
+    
+<!-- sheet3 (Packages List/Slider) -->
+<div class="sheet3" id="pakages">
+    <section id="slider">
+        <div class="slider-wrapper">
 
-    <!-- sheet3 (Packages List/Slider) -->
-    <div class="sheet3" id="pakages">
-        <section id="slider">
-            <div class="slider-wrapper">
-                <h1>{% if is_searched %}SEARCH RESULTS{% else %}BEST PACKAGES FOR YOU{% endif %}</h1>
-                <div class="my-slider-wrapper">
-                    <div class="my-slider">
-                        {% for package in packages %}
-                        <div>
-                            <div class="slide">
-                                <div class="slide-img" style="background-image: url('{{ package.get_image_url }}');">
-                                    <a href="{% url 'booking' %}?dest={{ package.destination.id }}">Book Now</a>
+            <div class="packages-heading">
+                <span class="packages-subtitle">DISCOVER YOUR NEXT JOURNEY</span>
+                <h1>
+                    {% if is_searched %}
+                        SEARCH RESULTS
+                    {% else %}
+                        BEST PACKAGES FOR YOU
+                    {% endif %}
+                </h1>
+                <p>Explore unforgettable destinations and create beautiful memories.</p>
+            </div>
+
+            <div class="my-slider-wrapper">
+                <div class="my-slider">
+
+                    {% for package in packages %}
+                    <div>
+                        <div class="package-card">
+
+                            <!-- Package Image -->
+                            <div class="package-image"
+                                 style="background-image: url('{{ package.get_image_url }}');">
+
+                                <!-- Price Badge -->
+                                <div class="package-price">
+                                    ₹{{ package.price }}
                                 </div>
-                                <div class="des">
-                                    <div>
-                                        <h3>{{ package.title }}</h3>
-                                        <p>{{ package.description|truncatewords:10 }}</p>
+
+                                <!-- Book Button -->
+                                <a href="{% url 'booking' %}?pkg={{ package.id }}"
+                                   class="package-book-btn">
+                                    Book Now
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <!-- Package Information -->
+                            <div class="package-content">
+
+                                <h3>{{ package.title }}</h3>
+
+                                <div class="package-meta">
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        {{ package.location }}
+                                    </span>
+
+                                    <span class="meta-divider">|</span>
+
+                                    <span>
+                                        <i class="fa-solid fa-clock"></i>
+                                        {{ package.duration }}
+                                    </span>
+                                </div>
+
+                                <p class="package-description">
+                                    {{ package.description|truncatewords:12 }}
+                                </p>
+
+                                <div class="package-footer">
+
+                                    <a href="{% url 'booking' %}?pkg={{ package.id }}"
+                                       class="package-book-link">
+                                        Book Your Trip
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+
+                                    <div class="package-rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <span>Popular</span>
                                     </div>
-                                    <h4><i class="fa-solid fa-location-dot"></i> {{ package.location }} (${{ package.price }})</h4>
+
                                 </div>
+
                             </div>
                         </div>
+                    </div>
+
+                    {% empty %}
+
+                    <div>
+                        <div class="package-empty">
+                            <h3>No Packages Found</h3>
+                            <p>Try refining your search keyword or destination.</p>
+                        </div>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+ <!-- sheet4 (Popular Destinations Carousel) -->
+<div class="sheet4">
+    <section class="destination" id="s4">
+        <h2>Popular Destinations</h2>
+
+        <div class="s4__container">
+            <!-- Left Text Column -->
+            <div class="s4__data">
+                <span class="s4__eyebrow">+ FIND YOUR NEXT ESCAPE</span>
+
+                <h1 class="s4__title">
+                    Browse &amp;<br>
+                    <span class="s4__title-accent">Plan Your Trip</span>
+                </h1>
+
+                <p class="s4__description">
+                    Find The Best Popular Destinations,<br>
+                    Explore hundreds of packages,<br>
+                    Take Advantage Of <span class="s4__highlight">50% discount offers</span><br>
+                    and much more
+                </p>
+
+                <div class="s4__actions">
+                    <a href="{% url 'booking' %}" class="s4__btn s4__btn--primary">
+                        Book Now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="{% url 'packages' %}" class="s4__btn s4__btn--outline">
+                        View All <span aria-hidden="true">&darr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Cascading Destination Deck -->
+            <div class="s4__images">
+                <div class="s4__swiper swiper">
+                    <div class="swiper-wrapper">
+                        {% for dest in popular_destinations %}
+                        <article class="s4__article swiper-slide">
+                            <img src="{{ dest.get_image_url }}" alt="{{ dest.name }}" class="s4__img">
+                            <div class="s4__badge">
+                                <span class="s4__pin" aria-hidden="true">&#9679;</span>
+                                <span class="s4__badge-text">{{ dest.name }}</span>
+                            </div>
+                        </article>
                         {% empty %}
-                        <div>
-                            <div class="slide text-center text-white p-5" style="background: rgba(11,52,70,0.8);">
-                                <h3>No Packages Found</h3>
-                                <p>Try refining your search keyword or destination.</p>
+                        <article class="s4__article swiper-slide">
+                            <img src="{% static 'public/australia.jpg' %}" alt="Sydney, Australia" class="s4__img">
+                            <div class="s4__badge">
+                                <span class="s4__pin" aria-hidden="true">&#9679;</span>
+                                <span class="s4__badge-text">SYDNEY, AUSTRALIA</span>
                             </div>
-                        </div>
+                        </article>
+                        <article class="s4__article swiper-slide">
+                            <img src="{% static 'public/bangkok.jpg' %}" alt="Bangkok, Thailand" class="s4__img">
+                            <div class="s4__badge">
+                                <span class="s4__pin" aria-hidden="true">&#9679;</span>
+                                <span class="s4__badge-text">BANGKOK, THAILAND</span>
+                            </div>
+                        </article>
+                        <article class="s4__article swiper-slide">
+                            <img src="{% static 'public/istanbul 1.jpg' %}" alt="Istanbul, Turkey" class="s4__img">
+                            <div class="s4__badge">
+                                <span class="s4__pin" aria-hidden="true">&#9679;</span>
+                                <span class="s4__badge-text">ISTANBUL, TURKEY</span>
+                            </div>
+                        </article>
+                        <article class="s4__article swiper-slide">
+                            <img src="{% static 'public/thailand.jpg' %}" alt="Krabi, Thailand" class="s4__img">
+                            <div class="s4__badge">
+                                <span class="s4__pin" aria-hidden="true">&#9679;</span>
+                                <span class="s4__badge-text">KRABI, THAILAND</span>
+                            </div>
+                        </article>
                         {% endfor %}
                     </div>
                 </div>
             </div>
-        </section>
-    </div>
-
-    <!-- sheet4 (Popular Destinations Carousel) -->
-    <div class="sheet4">
-        <section class="destination" id="s4">
-            <h2>Popular Destinations</h2>
-            <div class="s4__container">
-                <div class="s4__data">
-                    <h1 class="s4__title">
-                        Browse &<br>
-                        Plan Your Trip
-                    </h1>
-
-                    <p class="s4__description">
-                        Find The Best Popular Destinations,<br>
-                        Explore hundreds of packages, <br>Take
-                        Advantage Of 50% discount offers <br> and much more
-                    </p>
-                    <a href="{% url 'booking' %}" class="s4__btn">Book Now</a>
-                </div>
-
-                <div class="s4__images">
-                    <div class="s4__swiper swiper">
-                        <div class="swiper-wrapper">
-                            {% for dest in popular_destinations %}
-                            <article class="s4__article swiper-slide">
-                                <img src="{{ dest.image_url }}" alt="{{ dest.name }}" class="s4__img">
-                            </article>
-                            {% empty %}
-                            <article class="s4__article swiper-slide">
-                                <img src="{% static 'public/australia.jpg' %}" alt="Australia" class="s4__img">
-                            </article>
-                            <article class="s4__article swiper-slide">
-                                <img src="{% static 'public/bangkok.jpg' %}" alt="Bangkok" class="s4__img">
-                            </article>
-                            <article class="s4__article swiper-slide">
-                                <img src="{% static 'public/istanbul 1.jpg' %}" alt="Istanbul" class="s4__img">
-                            </article>
-                            <article class="s4__article swiper-slide">
-                                <img src="{% static 'public/thailand.jpg' %}" alt="Thailand" class="s4__img">
-                            </article>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- sheet5 (3D Cube & Gallery) -->
-    <div class="sheet5" id="gallary">
-        <h1 id="gallary-hd">PHOTO & DESTINATION GALLERY</h1>
-       
-        <div class="center">
-            <input type="radio" checked name="active" id="tab-1">
-            <input type="radio" name="active" id="tab-2">
-            <input type="radio" name="active" id="tab-3">
-            <input type="radio" name="active" id="tab-4">
-
-            <div class="s5-imgcard">
-                <img src="{% static 'public/box1.jpg' %}" alt="Gallery 1">
-                <img src="{% static 'public/box2.jpg' %}" alt="Gallery 2">
-                <img src="{% static 'public/box3.jpg' %}" alt="Gallery 3">
-                <img src="{% static 'public/box4.jpg' %}" alt="Gallery 4">
-            </div>
-
-            <div class="s5-sliders">
-                <label for="tab-1"><img src="{% static 'public/box1.jpg' %}" alt="Gallery Slider 1"></label>
-                <label for="tab-2"><img src="{% static 'public/box2.jpg' %}" alt="Gallery Slider 2"></label>
-                <label for="tab-3"><img src="{% static 'public/box3.jpg' %}" alt="Gallery Slider 3"></label>
-                <label for="tab-4"><img src="{% static 'public/box4.jpg' %}" alt="Gallery Slider 4"></label>
-            </div>
         </div>
-        
-        <div class="s5-wrapper">
-            <img src="{% static 'public/p1.jpg' %}" alt="Destination Photo 1" class="img-wrapp">
-            <img src="{% static 'public/p21.jpg' %}" alt="Destination Photo 2" class="img-wrapp">
-            <img src="{% static 'public/p31.jpg' %}" alt="Destination Photo 3" class="img-wrapp">
-            <img src="{% static 'public/p4.jpg' %}" alt="Destination Photo 4" class="img-wrapp">
-            <img src="{% static 'public/p5.jpg' %}" alt="Destination Photo 5" class="img-wrapp">
-            <img src="{% static 'public/p6.jpg' %}" alt="Destination Photo 6" class="img-wrapp">
-            <img src="{% static 'public/p7.jpg' %}" alt="Destination Photo 7" class="img-wrapp">
-            <img src="{% static 'public/p8.jpg' %}" alt="Destination Photo 8" class="img-wrapp">
-            <img src="{% static 'public/p9.jpg' %}" alt="Destination Photo 9" class="img-wrapp">
-            <img src="{% static 'public/p10.jpg' %}" alt="Destination Photo 10" class="img-wrapp">
+    </section>
+</div>  
+
+    <!-- sheet5 (& Gallery) -->
+     
+    <!-- CURATED TRAVEL MOMENTS -->
+<section class="travel-moments" id="home-gallery">
+
+    <div class="travel-moments__container">
+
+        <!-- LEFT CONTENT -->
+        <div class="travel-moments__content">
+
+            <div class="travel-moments__eyebrow">
+                <span class="travel-moments__icon">
+                    <i class="fa-solid fa-camera"></i>
+                </span>
+
+                CURATED PHOTO GALLERY
+            </div>
+
+            <h2 class="travel-moments__title">
+                Travel
+                <span>Moments</span>
+            </h2>
+
+            <p class="travel-moments__description">
+                Real snapshots from our travelers
+                across breathtaking destinations.
+                Get inspired for your next journey.
+            </p>
+
+            <a href="{% url 'gallery' %}" class="travel-moments__button">
+                <i class="fa-solid fa-image"></i>
+                View Gallery
+                <span>→</span>
+            </a>
+
         </div>
+
+
+        <!-- RIGHT BENTO GALLERY -->
+        <div class="travel-moments__grid">
+
+            <div class="travel-photo travel-photo--large">
+                <img src="{% static 'public/gallery1.jpg' %}" alt="Travel destination">
+            </div>
+
+            <div class="travel-photo travel-photo--top">
+                <img src="{% static 'public/gallery2.jpg' %}" alt="Beach sunset">
+            </div>
+
+            <div class="travel-photo travel-photo--right">
+                <img src="{% static 'public/gallery3.jpg' %}" alt="Mountain destination">
+            </div>
+
+            <div class="travel-photo travel-photo--middle">
+                <img src="{% static 'public/gallery4.jpg' %}" alt="Tropical destination">
+            </div>
+
+            <div class="travel-photo travel-photo--bottom">
+                <img src="{% static 'public/gallery5.jpg' %}" alt="City destination">
+            </div>
+
+            <div class="travel-photo travel-photo--small">
+                <img src="{% static 'public/gallery6.jpg' %}" alt="Nature destination">
+            </div>
+
+        </div>
+
     </div>
+
+    <!-- MOUNTAIN DECORATION -->
+    
+
+</section>
+
 
     <!-- sheet6 (Services) -->
     <div class="sheet6">

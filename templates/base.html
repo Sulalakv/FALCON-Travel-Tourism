@@ -24,9 +24,10 @@
 
     <!-- Global Base CSS containing common adjustments -->
     <style>
-        /* Smooth scrolling */
+        /* Smooth scrolling & sticky navbar offset */
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 110px;
         }
 
         /* Ensure Django messages block looks neat and floating */
@@ -39,146 +40,456 @@
             max-width: 90vw;
         }
         
-        /* Modern Header Container */
-        .clr-box {
-            position: relative;
-            z-index: 10000;
-            width: 100%;
-        }
 
-        .header-wrapper {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1200px;
-            background: rgba(11, 52, 70, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(64, 224, 208, 0.4);
-            border-radius: 40px;
-            padding: 10px 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: all 0.3s ease;
-            z-index: 10000;
-        }
+/* ==========================================================
+   FALCON NAVBAR - COMPLETE RESPONSIVE DESIGN
+   ========================================================== */
 
-        .header-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+.clr-box {
+    position: relative;
+    width: 100%;
+    z-index: 10000;
+}
 
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
+/* ==========================================================
+   MAIN NAVBAR
+   ========================================================== */
 
-        .brand-logo img {
-            width: 50px;
-            height: auto;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-        }
+.header-wrapper {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
 
-        .brand-logo h1 {
-            color: #ffffff;
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin: 0;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
+    width: 80%;
+    max-width: 1300px;
+    box-sizing: border-box;
 
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
+    background: rgba(8, 43, 60, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 
-        .nav-menu li {
-            list-style: none;
-        }
+    border: 1px solid rgba(64, 224, 208, 0.8);
+    border-radius: 40px;
 
-        .nav-menu a {
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            padding: 8px 14px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
+    padding: 12px 25px;
 
-        .nav-menu a i {
-            font-size: 1.1rem;
-            color: rgba(64, 224, 208, 1);
-        }
+    box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.30),
+    0 0 10px rgba(64, 224, 208, 0.25),
+    0 0 25px rgba(64, 224, 208, 0.18),
+    inset 0 0 10px rgba(64, 224, 208, 0.08);
+    z-index: 10000;
+}
 
-        .nav-menu a:hover, .nav-menu a.active {
-            background: rgba(64, 224, 208, 0.25);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
+/* INNER CONTAINER */
 
-        /* Mobile Hamburger Toggle */
-        .nav-toggle-btn {
-            display: none;
-            background: transparent;
-            border: none;
-            color: #ffffff;
-            font-size: 1.8rem;
-            cursor: pointer;
-            padding: 5px;
-        }
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-        @media screen and (max-width: 1300px) {
-            .nav-toggle-btn {
-                display: block;
-            }
+    width: 100%;
+    gap: 20px;
+}
 
-            .nav-menu {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: rgba(11, 52, 70, 0.95);
-                backdrop-filter: blur(15px);
-                border: 1px solid rgba(64, 224, 208, 0.3);
-                border-radius: 20px;
-                flex-direction: column;
-                padding: 20px;
-                gap: 12px;
-                display: none;
-                box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            }
+/* ==========================================================
+   LOGO / BRANDING
+   ========================================================== */
 
-            .nav-menu.show {
-                display: flex;
-            }
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-            .nav-menu a {
-                width: 100%;
-                justify-content: flex-start;
-                padding: 12px 20px;
-                font-size: 1rem;
-            }
-            
-            .header-wrapper {
-                width: 95%;
-                padding: 10px 20px;
-            }
-        }
+    flex-shrink: 0;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    padding-right: 18px;
+    border-right: 1px solid rgba(64, 224, 208, 0.25);
+}
+
+.brand-icon {
+    width: 48px;
+    height: 58px;
+
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    
+}
+
+.brand-text {
+    width: 145px;
+    height: 55px;
+
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   DESKTOP NAVIGATION
+   ========================================================== */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 5px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.nav-menu > li {
+    list-style: none;
+    flex-shrink: 0;
+}
+
+/* NAV LINKS */
+
+.nav-menu > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    padding: 9px 11px;
+
+    border-radius: 25px;
+
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* NAV ICONS */
+
+.nav-menu > li > a > i {
+    color: #40e0d0;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+/* HOVER */
+
+.nav-menu > li > a:hover,
+.nav-menu > li > a.active {
+    background: rgba(64, 224, 208, 0.2);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.nav-menu span {
+    white-space: nowrap;
+}
+
+/* ==========================================================
+   SIGN IN BUTTON - DESKTOP
+   ========================================================== */
+
+.nav-menu > li:last-child {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.nav-menu > li:last-child > a {
+    background: rgba(64, 224, 208, 0.15);
+    border: 1px solid rgba(64, 224, 208, 0.4);
+    padding: 9px 15px;
+}
+
+/* ==========================================================
+   USER DROPDOWN
+   ========================================================== */
+
+#userMenuDropdown {
+    display: flex;
+    align-items: center;
+
+    max-width: 190px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#userMenuDropdown span {
+    display: inline-block;
+    max-width: 120px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-menu .dropdown-menu {
+    min-width: 190px;
+    margin-top: 12px;
+
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.nav-menu .dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    padding: 10px 16px;
+
+    font-size: 0.95rem;
+    letter-spacing: normal;
+    transform: none;
+}
+
+.nav-menu .dropdown-menu .dropdown-item:hover {
+    background: rgba(64, 224, 208, 0.15);
+}
+
+/* ==========================================================
+   HAMBURGER BUTTON
+   ========================================================== */
+
+.nav-toggle-btn {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: #40e0d0;
+    font-size: 1.7rem;
+
+    cursor: pointer;
+    padding: 5px;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   TABLET / SMALL DESKTOP
+   NAVBAR COLLAPSES BEFORE OVERLAPPING
+   ========================================================== */
+
+@media screen and (max-width: 1350px) and (min-width: 1101px) {
+    .header-wrapper {
+        width: 95%;
+        max-width: none;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 50px;
+    }
+
+    .brand-text {
+        width: 125px;
+        height: 48px;
+    }
+
+    .header-container {
+        gap: 12px;
+    }
+
+    .nav-menu > li > a {
+        padding: 8px 7px;
+        font-size: 0.72rem;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+
+    .header-wrapper {
+        width: 95%;
+        padding: 11px 20px;
+    }
+
+    .header-container {
+        gap: 15px;
+    }
+
+    /* Show hamburger */
+
+    .nav-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-left: auto;
+    }
+
+    /* COLLAPSED MENU */
+
+    .nav-menu {
+        position: absolute;
+
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        max-height: 75vh;
+
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        background: rgba(7, 34, 46, 0.97);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+
+        border: 1px solid rgba(64, 224, 208, 0.35);
+        border-radius: 24px;
+
+        padding: 18px;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+        flex: none;
+    }
+
+    /* OPEN MENU */
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .nav-menu > li {
+        width: 100%;
+    }
+
+    .nav-menu > li > a {
+        width: 100%;
+        box-sizing: border-box;
+
+        justify-content: flex-start;
+        padding: 12px 18px;
+
+        font-size: 0.95rem;
+    }
+
+    /* RESET DESKTOP SIGN-IN POSITIONING */
+
+    .nav-menu > li:last-child {
+        position: static;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .nav-menu > li:last-child > a {
+        justify-content: flex-start;
+    }
+
+    /* USER MENU */
+
+    #userMenuDropdown {
+        max-width: 100%;
+    }
+
+    #userMenuDropdown span {
+        max-width: none;
+    }
+
+    .nav-menu .dropdown-menu {
+        position: static !important;
+        width: 100%;
+        margin-top: 5px;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 576px) {
+
+    .header-wrapper {
+        top: 10px;
+        width: 95%;
+        border-radius: 28px;
+        padding: 10px 15px;
+    }
+
+    .header-container {
+        gap: 10px;
+    }
+
+    .brand-logo {
+        gap: 8px;
+        padding-right: 12px;
+    }
+
+    .brand-icon {
+        width: 35px;
+        height: 42px;
+    }
+
+    .brand-text {
+        width: 105px;
+        height: 40px;
+    }
+
+    .nav-toggle-btn {
+        font-size: 1.5rem;
+    }
+
+    .nav-menu {
+        top: calc(100% + 10px);
+        border-radius: 20px;
+        padding: 12px;
+    }
+}
+
+/* ==========================================================
+   VERY SMALL MOBILE
+   ========================================================== */
+
+@media screen and (max-width: 360px) {
+
+    .header-wrapper {
+        padding: 9px 12px;
+    }
+
+    .brand-logo {
+        gap: 6px;
+        padding-right: 8px;
+    }
+
+    .brand-icon {
+        width: 30px;
+        height: 36px;
+    }
+
+    .brand-text {
+        width: 90px;
+        height: 34px;
+    }
+}
+
 
         /* ==========================================
            UNIVERSAL SOLID FOOTER STYLES
@@ -190,13 +501,20 @@
             color: #ffffff !important;
             position: relative;
             z-index: 10;
+            margin-top: 0 !important;
         }
 
+        .footer h4,
+        .footer .footer-heading,
+        .ftr-h4 h4,
         .footer-heading {
             color: #40e0d0 !important;
             font-size: 1.3rem;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1.25rem;
         }
 
         .footer .btn.btn-link,
@@ -287,6 +605,91 @@
         .footer-menu a:hover {
             color: #40e0d0;
         }
+
+
+
+/* =========================================
+   FALCON - COMMON FOOTER DESIGN
+   Applied across all pages
+========================================= */
+
+.footer .btn.btn-social {
+    margin-right: 5px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light);
+    font-weight: normal;
+    border: 1px solid rgba(64, 224, 208);
+    border-radius: 35px;
+    transition: .3s;
+}
+
+.footer .btn.btn-social:hover {
+    color: var(--primary);
+}
+
+.footer .btn.btn-link {
+    display: block;
+    margin-bottom: 5px;
+    padding: 0;
+    text-align: left;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: normal;
+    text-transform: capitalize;
+    transition: .3s;
+}
+
+.footer .btn.btn-link::before {
+    position: relative;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.footer .btn.btn-link:hover {
+    letter-spacing: 1px;
+    box-shadow: none;
+}
+
+.footer .copyright {
+    padding: 25px 0;
+    font-size: 15px;
+    border-top: 1px solid rgba(256, 256, 256, .1);
+}
+
+.footer .copyright a {
+    color: var(--light);
+}
+
+.footer .footer-menu a {
+    margin-right: 15px;
+    padding-right: 15px;
+    border-right: 1px solid rgba(255, 255, 255, .1);
+}
+
+.footer .footer-menu a:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: none;
+}
+
+.ftr-btn button {
+    background-color: rgba(64, 224, 208);
+}
+
+.ftr-btn input {
+    border-color: rgba(64, 224, 208);
+}
+
+.ftr-h4 h4 {
+    color: rgba(64, 224, 208);
+}
+
     </style>
 
     {% block extra_css %}{% endblock %}
@@ -310,8 +713,8 @@
         <div class="header-wrapper">
             <div class="header-container">
                 <a href="{% url 'home' %}" class="brand-logo">
-                    <img src="{% static 'public/falcon2-removebg-preview (1).png' %}" alt="Falcon Logo">
-                    <h1>FALCON</h1>
+                    <img src="{% static 'public/falcon-icon2.png' %}" alt="Falcon Emblem" class="brand-icon">
+                    <img src="{% static 'public/falcon-text3.png' %}" alt="FALCON" class="brand-text">
                 </a>
 
                 <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle navigation">
@@ -332,7 +735,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{% url 'home' %}#gallary">
+                        <a href="{% url 'gallery' %}">
                             <i class="fa-solid fa-image"></i>
                             <span>GALLERY</span>
                         </a>
@@ -405,19 +808,19 @@
     {% endblock %}
 
     <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 mt-5">
+    <div class="container-fluid bg-dark text-light footer pt-5">
         <div class="container py-5">
             <div class="ftr-h4 row g-5">
                 <div class="col-lg-3 col-md-6">
-                    <h4 class="mb-3">Company</h4>
+                    <h4 class="footer-heading mb-3">Company</h4>
                     <a class="btn btn-link" href="{% url 'about' %}">About Us</a>
                     <a class="btn btn-link" href="{% url 'contact' %}">Contact Us</a>
                     <a class="btn btn-link" href="{% url 'packages' %}">Packages</a>
                     <a class="btn btn-link" href="{% url 'booking' %}">Booking</a>
-                    <a class="btn btn-link" href="{% url 'home' %}#gallary">Gallery</a>
+                    <a class="btn btn-link" href="{% url 'gallery' %}">Gallery</a>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <h4 class="mb-3">Contact</h4>
+                    <h4 class="footer-heading mb-3">Contact</h4>
                     <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Falcon Way, New York, USA</p>
                     <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+1 800 555 0199</p>
                     <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@falcon-travel.com</p>
@@ -429,7 +832,7 @@
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <h4 class="mb-3">Gallery</h4>
+                    <h4 class="footer-heading mb-3">Gallery</h4>
                     <div class="row g-2 pt-2">
                         <div class="col-4">
                             <img class="img-fluid bg-light p-1 rounded" src="{% static 'img/package-1.jpg' %}" alt="Gallery 1">
@@ -452,7 +855,7 @@
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <h4 class="mb-3">Newsletter</h4>
+                    <h4 class="footer-heading mb-3">Newsletter</h4>
                     <p>Subscribe to our newsletter for latest updates and special travel offers.</p>
                     <form action="{% url 'newsletter_subscribe' %}" method="POST" class="ftr-btn position-relative mx-auto" style="max-width: 400px;">
                         {% csrf_token %}

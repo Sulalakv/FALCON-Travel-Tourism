@@ -30,81 +30,137 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 
-    // ----------------------------------------------------------------------
-    // 2. Featured Packages Slider (Sheet 3 - TinySlider)
-    // ----------------------------------------------------------------------
-    var sliderContainer = document.querySelector(".my-slider");
-    if (sliderContainer && typeof tns === 'function') {
-        try {
-            var slider = tns({
-                container: ".my-slider",
-                slideBy: 1,
-                speed: 500,
-                nav: false,
-                autoplay: true,
-                autoplayHoverPause: true,
-                controls: false,
-                autoplayButtonOutput: false,
-                mouseDrag: true,
-                touch: true,
-                items: 1,
-                gutter: 15,
-                responsive: {
-                    0: {
-                        items: 1,
-                        gutter: 10
-                    },
-                    576: {
-                        items: 2,
-                        gutter: 15
-                    },
-                    992: {
-                        items: 3,
-                        gutter: 20
-                    },
-                    1200: {
-                        items: 4,
-                        gutter: 20
-                    }
+// ----------------------------------------------------------------------
+// 2. Featured Packages Slider (Sheet 3 - TinySlider)
+// ----------------------------------------------------------------------
+var sliderContainer = document.querySelector(".my-slider");
+
+if (sliderContainer && typeof tns === 'function') {
+    try {
+        var slider = tns({
+            container: ".my-slider",
+
+            items: 1,
+            slideBy: 1,
+            speed: 600,
+
+            autoplay: true,
+            autoplayTimeout: 4000,
+            autoplayHoverPause: true,
+            autoplayButtonOutput: false,
+
+            controls: true,
+            controlsText: ["←", "→"],
+            controlsPosition: "bottom",
+
+            nav: true,
+            navPosition: "bottom",
+
+            mouseDrag: true,
+            touch: true,
+
+            loop: true,
+
+            gutter: 15,
+
+            responsive: {
+                0: {
+                    items: 1,
+                    gutter: 10
+                },
+                576: {
+                    items: 2,
+                    gutter: 15
+                },
+                768: {
+                    items: 3,
+                    gutter: 15
+                },
+                992: {
+                    items: 4,
+                    gutter: 18
+                },
+                1200: {
+                    items: 5,
+                    gutter: 20
                 }
-            });
-        } catch (err) {
-            console.warn("TinySlider init:", err);
+            }
+        });
+
+    } catch (err) {
+        console.warn("TinySlider init:", err);
+    }
+}
+
+
+// ----------------------------------------------------------------------
+// 3. Popular Destinations Cascading Auto-Slider (Sheet 4)
+// ----------------------------------------------------------------------
+(function initDestinationDeck() {
+    const container = document.querySelector(".s4__swiper");
+    if (!container) return;
+
+    const slides = Array.from(container.querySelectorAll(".s4__article"));
+    const total = slides.length;
+    if (total === 0) return;
+
+    let currentIndex = 0;
+    let timer = null;
+    const INTERVAL_MS = 3500; // Change destination every 3.5 seconds
+
+    function renderDeck() {
+        slides.forEach((slide, idx) => {
+            slide.classList.remove("is-front", "is-second", "is-third");
+
+            const offset = (idx - currentIndex + total) % total;
+            if (offset === 0) {
+                slide.classList.add("is-front");
+            } else if (offset === 1) {
+                slide.classList.add("is-second");
+            } else if (offset === 2) {
+                slide.classList.add("is-third");
+            }
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % total;
+        renderDeck();
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        if (total > 1) {
+            timer = setInterval(nextSlide, INTERVAL_MS);
         }
     }
 
-    // ----------------------------------------------------------------------
-    // 3. Popular Destinations Swiper (Sheet 4 - Swiper)
-    // ----------------------------------------------------------------------
-    var swiperContainer = document.querySelector('.s4__swiper');
-    if (swiperContainer && typeof Swiper === 'function') {
-        try {
-            var swiperHome = new Swiper('.s4__swiper', {
-                loop: true,
-                spaceBetween: 20,
-                grabCursor: true,
-                slidesPerView: 'auto',
-                centeredSlides: false,
-                autoplay: {
-                    delay: 3500,
-                    disableOnInteraction: false,
-                },
-                breakpoints: {
-                    320: {
-                        spaceBetween: 15,
-                    },
-                    768: {
-                        spaceBetween: 20,
-                    },
-                    1200: {
-                        spaceBetween: 25,
-                    }
-                }
-            });
-        } catch (err) {
-            console.warn("Swiper init:", err);
+    function stopAutoPlay() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
         }
     }
+
+    // Clicking a background card advances directly to it
+    slides.forEach((slide, idx) => {
+        slide.addEventListener("click", () => {
+            if (idx !== currentIndex) {
+                currentIndex = idx;
+                renderDeck();
+                startAutoPlay();
+            }
+        });
+    });
+
+    // Pause rotation while hovering over the deck
+    container.addEventListener("mouseenter", stopAutoPlay);
+    container.addEventListener("mouseleave", startAutoPlay);
+
+    // Initial render & start timer
+    renderDeck();
+    startAutoPlay();
+})();
 
     // ----------------------------------------------------------------------
     // 4. Input Focus Effects

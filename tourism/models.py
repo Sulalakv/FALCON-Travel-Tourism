@@ -46,26 +46,58 @@ class Destination(models.Model):
 
     @property
     def image_url(self):
-        if self.image and hasattr(self.image, 'url'):
+        # 1. Use uploaded image if available
+        if self.image and self.image.url:
             return self.image.url
-        name_lower = self.name.lower()
-        if 'australia' in name_lower:
-            return static('public/australia.jpg')
-        elif 'bangkok' in name_lower:
-            return static('public/bangkok.jpg')
-        elif 'istanbul' in name_lower:
-            return static('public/istanbul 1.jpg')
-        elif 'thailand' in name_lower:
+
+        # 2. Use static images based on destination name
+        name = self.name.lower()
+
+        if 'andaman' in name:
+            return static('public/island-3542290_1280.jpg')
+
+        elif 'srinagar' in name:
+            return static('public/Moonar.png')
+
+        elif 'wayanad' in name:
+            return static('public/MNNR.jpg')
+
+        elif 'jaipur' in name or 'rajasthan' in name:
+            return static('public/Rajasth.jpg')
+
+        elif 'ooty' in name:
+            return static('public/Misty Mountain.jpg')
+
+        elif 'munnar' in name:
+            return static('public/MNNR.jpg')
+
+        elif 'alleppey' in name or 'backwater' in name:
+            return static('public/kerala.jpg')
+
+        elif 'goa' in name:
+            return static('public/Sunset Beach Paradise.jpg')
+
+        elif 'thailand' in name:
             return static('public/thailand.jpg')
-        elif 'greece' in name_lower:
-            return static('public/box1.jpg')
-        elif 'london' in name_lower:
-            return static('public/box2.jpg')
-        elif 'maldives' in name_lower:
-            return static('public/box3.jpg')
-        elif 'paris' in name_lower:
-            return static('public/box4.jpg')
-        return static('public/australia.jpg')
+
+        elif 'paris' in name:
+            return static('public/offer-1.jpg')
+
+        elif 'maldives' in name:
+            return static('public/country-6.jpg')
+
+        elif 'london' in name:
+            return static('public/offer-1.jpg')
+
+        elif 'greece' in name:
+            return static('public/country-1.jpg')
+
+        # 3. Default image
+        return static('public/hero-bg.png')
+
+    @property
+    def get_image_url(self):
+        return self.image_url
 
 
 class Package(models.Model):
@@ -83,11 +115,48 @@ class Package(models.Model):
     def __str__(self):
         return f"{self.title} ({self.location}) - ${self.price}"
 
+  
     @property
     def get_image_url(self):
+        # Use uploaded image if available
         if self.image and hasattr(self.image, 'url'):
             return self.image.url
+
+        package_name = self.title.lower()
+        destination_name = self.location.lower()
+
+        # Package-specific images
+        if 'munnar' in package_name:
+            return static('public/MNNR.jpg')
+
+        elif 'alleppey' in package_name:
+            return static('public/kerala.jpg')
+
+        elif 'goa' in package_name:
+            return static('public/Sunset Beach Paradise.jpg')
+
+        elif 'ooty' in package_name:
+            return static('public/Misty Mountain.jpg')
+
+        elif 'jaipur' in package_name:
+            return static('public/Rajasth.jpg')
+
+        # Destination-based fallback
+        elif 'kerala' in destination_name:
+            return static('public/kerala.jpg')
+
+        elif 'goa' in destination_name:
+            return static('public/Sunset Beach Paradise.jpg')
+
+        elif 'jaipur' in destination_name or 'rajasthan' in destination_name:
+            return static('public/Rajasth.jpg')
+
+        elif 'ooty' in destination_name or 'munnar' in destination_name:
+            return static('public/Misty Mountain.jpg')
+
+        # Old image_class fallback
         cls = self.image_class or ""
+
         if 'img-1' in cls:
             return static('public/cruise-1578528_1280.jpg')
         elif 'img-2' in cls:
@@ -98,8 +167,9 @@ class Package(models.Model):
             return static('public/hallstatt-3609863_1280.jpg')
         elif 'img-5' in cls:
             return static('public/sunrise-1014713_1280.jpg')
-        return static('public/thailand.jpg')
 
+        return static('public/thailand.jpg')
+    
     @property
     def booked_slots(self):
         active_bookings = self.bookings.exclude(status='cancelled')

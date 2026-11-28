@@ -1,12 +1,10 @@
 from django.test import TestCase
-
-# Create your tests here.
-
+from django.urls import reverse, resolve
 from django.contrib.auth.models import User
-from django.test import TestCase
 from rest_framework.test import APIClient
 
 from .models import Booking, Destination, Package
+from .views import gallery_view
 
 
 class BookingAPITestCase(TestCase):
@@ -220,7 +218,6 @@ class BookingAPITestCase(TestCase):
         booking.refresh_from_db()
         self.assertEqual(booking.status, 'pending')
 
-
     def test_user_cannot_assign_booking_to_another_user(self):
         self.authenticate()
 
@@ -263,3 +260,56 @@ class BookingAPITestCase(TestCase):
         booking = Booking.objects.first()
 
         self.assertEqual(booking.status, 'pending')
+
+
+class GalleryPageViewTestCase(TestCase):
+
+    def test_gallery_url_resolves_to_gallery_view(self):
+        match = resolve('/gallery/')
+        self.assertEqual(match.func, gallery_view)
+        self.assertEqual(match.url_name, 'gallery')
+
+    def test_gallery_reverse_url(self):
+        url = reverse('gallery')
+        self.assertEqual(url, '/gallery/')
+
+    def test_gallery_page_status_code_and_template(self):
+        response = self.client.get(reverse('gallery'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'gallery.html')
+        self.assertTemplateUsed(response, 'base.html')
+
+    def test_gallery_page_content_and_elements(self):
+        response = self.client.get(reverse('gallery'))
+        self.assertContains(response, 'PHOTO & DESTINATION GALLERY')
+        self.assertContains(response, '3D INTERACTIVE HIGHLIGHTS')
+        self.assertContains(response, 'Destinations & Beaches')
+        self.assertContains(response, 'Landmarks & Heritage')
+        self.assertContains(response, 'Nature & Adventure')
+
+    def test_navbar_contains_separate_gallery_link(self):
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'href="/gallery/"')
+        self.assertNotContains(response, 'href="/#gallary"')
+        self.assertNotContains(response, "href=\"{% url 'home' %}#gallary\"")
+
+    def test_footer_headings_and_contrast_classes(self):
+        response = self.client.get(reverse('gallery'))
+        self.assertContains(response, 'class="footer-heading mb-3">Company</h4>')
+        self.assertContains(response, 'class="footer-heading mb-3">Contact</h4>')
+        self.assertContains(response, 'class="footer-heading mb-3">Gallery</h4>')
+        self.assertContains(response, 'class="footer-heading mb-3">Newsletter</h4>')
+
+    def test_no_unintended_white_gap_before_footer(self):
+        response = self.client.get(reverse('gallery'))
+        # mt-5 was removed from footer to eliminate the white gap between CTA and footer
+        self.assertNotContains(response, 'footer pt-5 mt-5')
+        self.assertContains(response, 'footer pt-5')
+
+    def test_scroll_offset_and_responsive_styles(self):
+        response = self.client.get(reverse('gallery'))
+        self.assertContains(response, 'scroll-padding-top')
+        self.assertContains(response, 'scroll-margin-top')
+        self.assertContains(response, '@media (max-width: 768px)')
+        self.assertContains(response, '@media (max-width: 480px)')
+

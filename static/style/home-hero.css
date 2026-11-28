@@ -1,0 +1,921 @@
+/* =========================================
+   FALCON HOME HERO REDESIGN
+========================================= */
+
+.home-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 29, 42, 0.88) 0%,
+            rgba(8, 29, 42, 0.65) 45%,
+            rgba(8, 29, 42, 0.25) 100%
+        ),
+        url("../public/hero-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Hero Content Layout */
+.hero-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+/* LEFT CONTENT */
+.hero-content {
+    color: #ffffff;
+    max-width: 650px;
+    z-index: 2;
+}
+
+.hero-tagline {
+    color: #40e0d0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.hero-title span {
+    color: #40e0d0;
+}
+
+.hero-description {
+    max-width: 550px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 30px;
+}
+
+/* HERO BUTTONS */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.hero-btn-primary {
+    background: #40e0d0;
+    color: #07222e;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+    border: 2px solid #40e0d0;
+}
+
+.hero-btn-primary:hover {
+    background: transparent;
+    color: #40e0d0;
+    transform: translateY(-3px);
+}
+
+.hero-btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    transition: 0.3s ease;
+}
+
+.hero-btn-secondary:hover {
+    background: #ffffff;
+    color: #07222e;
+    transform: translateY(-3px);
+}
+
+/* RIGHT DESTINATION CARDS */
+.hero-destinations {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 2;
+}
+
+.hero-destination-card {
+    width: 180px;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease;
+}
+
+.hero-destination-card:nth-child(1) {
+    transform: translateY(35px) rotate(-7deg);
+}
+
+.hero-destination-card:nth-child(2) {
+    transform: translateY(-15px) rotate(-3deg);
+}
+
+.hero-destination-card:nth-child(3) {
+    transform: translateY(-15px) rotate(3deg);
+}
+
+.hero-destination-card:nth-child(4) {
+    transform: translateY(35px) rotate(7deg);
+}
+
+.hero-destination-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    z-index: 5;
+}
+
+.hero-destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hero-destination-card:hover img {
+    transform: scale(1.1);
+}
+
+/* CARD LOCATION LABEL */
+.hero-destination-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 12px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85),
+        transparent
+    );
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* SOCIAL ICONS */
+.hero-social {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    display: flex;
+    gap: 12px;
+    z-index: 5;
+}
+
+.hero-social a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(64, 224, 208, 0.7);
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.hero-social a:hover {
+    background: #40e0d0;
+    color: #07222e;
+    transform: translateY(-4px);
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1100px) {
+    .home-hero {
+        padding-top: 140px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-destinations {
+        margin: 20px auto 50px;
+    }
+
+    .hero-destination-card {
+        width: 150px;
+        height: 240px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 650px) {
+    .home-hero {
+        padding: 130px 20px 80px;
+        min-height: auto;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-destinations {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 400px;
+    }
+
+    .hero-destination-card {
+        width: 100%;
+        height: 220px;
+    }
+
+    .hero-destination-card:nth-child(1),
+    .hero-destination-card:nth-child(2),
+    .hero-destination-card:nth-child(3),
+    .hero-destination-card:nth-child(4) {
+        transform: none;
+    }
+
+    .hero-destination-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .hero-social {
+        bottom: 15px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+}
+
+/* =========================
+   HERO ANIMATIONS
+========================= */
+
+/* Slowly zoom the background */
+.home-hero {
+    animation: heroBackgroundZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroBackgroundZoom {
+    0% {
+        background-size: 100% 100%;
+    }
+
+    100% {
+        background-size: 110% 110%;
+    }
+}
+
+/* Hero content enters from the left */
+.hero-content {
+    animation: heroContentReveal 1.2s ease-out forwards;
+}
+
+@keyframes heroContentReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Destination cards appear one by one */
+.hero-destination-card {
+    opacity: 0;
+    animation: destinationReveal 0.8s ease-out forwards;
+}
+
+.hero-destination-card:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.hero-destination-card:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.hero-destination-card:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+.hero-destination-card:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+@keyframes destinationReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth card hover effect */
+.hero-destination-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-destination-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Buttons */
+.hero-btn-primary,
+.hero-btn-secondary {
+    transition: all 0.3s ease;
+}
+
+.hero-btn-primary:hover,
+.hero-btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* Accessibility: reduce motion when requested */
+@media (prefers-reduced-motion: reduce) {
+    .home-hero,
+    .hero-content,
+    .hero-destination-card {
+        animation: none;
+        opacity: 1;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   FALCON HERO - DESIGN IMPROVEMENTS
+===================================== */
+
+/* Hero positioning below navbar */
+.home-hero {
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 50px;
+    box-sizing: border-box;
+}
+
+/* Main layout */
+.hero-container {
+    width: 90%;
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    gap: 20px;
+}
+
+/* LEFT CONTENT */
+.hero-content {
+    padding: 20px 0;
+}
+
+.hero-tagline {
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(48px, 5vw, 78px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero-title span {
+    display: inline;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* RIGHT DESTINATION CARDS */
+.hero-destinations {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 0;
+}
+
+.hero-destination-card {
+    width: 23%;
+    height: 360px;
+    min-width: 140px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Slight travel-photo tilt */
+.hero-destination-card:nth-child(1) {
+    transform: rotate(-5deg) translateY(15px);
+}
+
+.hero-destination-card:nth-child(2) {
+    transform: rotate(-2deg) translateY(-5px);
+}
+
+.hero-destination-card:nth-child(3) {
+    transform: rotate(2deg) translateY(-5px);
+}
+
+.hero-destination-card:nth-child(4) {
+    transform: rotate(5deg) translateY(15px);
+}
+
+/* Images */
+.hero-destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Readable destination labels */
+.hero-destination-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 10px 18px;
+    text-align: center;
+
+    background: linear-gradient(
+        to top,
+        rgba(4, 15, 25, 0.95),
+        rgba(4, 15, 25, 0.45),
+        transparent
+    );
+}
+
+.hero-destination-label h3 {
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.hero-destination-label p {
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Hover */
+.hero-destination-card:hover {
+    transform: translateY(-12px) scale(1.04) rotate(0deg);
+    z-index: 5;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .home-hero {
+        padding-top: 150px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-destinations {
+        max-width: 800px;
+        margin: 20px auto 0;
+    }
+
+    .hero-destination-card {
+        height: 300px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+
+    .home-hero {
+        padding-top: 130px;
+        padding-bottom: 40px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-tagline {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-destinations {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .hero-destination-card {
+        width: 100%;
+        height: 230px;
+        transform: none !important;
+    }
+
+    .hero-destination-label h3 {
+        font-size: 17px;
+    }
+
+    .hero-destination-label p {
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   DESTINATION CARDS - PREMIUM EFFECT
+===================================== */
+
+.hero-destinations {
+    perspective: 1200px;
+    gap: 8px;
+}
+
+.hero-destination-card {
+    flex: 1;
+    height: 390px;
+    max-width: 220px;
+    min-width: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    background: #0b3446;
+    transition: all 0.5s ease;
+}
+
+/* Card arrangement */
+.hero-destination-card:nth-child(1) {
+    transform: rotate(-8deg) translateY(20px);
+}
+
+.hero-destination-card:nth-child(2) {
+    transform: rotate(-3deg) translateY(-5px);
+}
+
+.hero-destination-card:nth-child(3) {
+    transform: rotate(3deg) translateY(-5px);
+}
+
+.hero-destination-card:nth-child(4) {
+    transform: rotate(8deg) translateY(20px);
+}
+
+/* Image zoom */
+.hero-destination-card img {
+    transition: transform 0.6s ease;
+}
+
+.hero-destination-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Destination text */
+.hero-destination-label {
+    background: linear-gradient(
+        to top,
+        rgba(0, 15, 25, 0.95) 0%,
+        rgba(0, 15, 25, 0.65) 50%,
+        transparent 100%
+    );
+    padding: 45px 10px 20px;
+}
+
+.hero-destination-label h3 {
+    font-size: 21px;
+    color: white !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.5px;
+}
+
+.hero-destination-label p {
+    color: #ffffff !important;
+    font-size: 13px;
+}
+
+/* Hover card */
+.hero-destination-card:hover {
+    transform: translateY(-15px) rotate(0deg) scale(1.06);
+    z-index: 10;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* Smaller screens */
+@media (max-width: 1100px) {
+    .hero-destination-card {
+        height: 300px;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-destination-card {
+        height: 230px;
+        transform: none !important;
+    }
+
+    .hero-destination-card:hover {
+        transform: scale(1.03) !important;
+    }
+}
+
+/* ==========================================
+   FINAL DESTINATION CARD DESIGN
+========================================== */
+
+.hero-destinations {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    gap: 0;
+}
+
+/* Card shape and overlap */
+.hero-destination-card {
+    flex: 0 0 205px;
+    width: 205px;
+    height: 360px;
+    max-width: none;
+    min-width: 0;
+
+    margin-left: -22px;
+
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    /* Separate rotation from animation transform */
+    rotate: 0deg;
+}
+
+/* Remove overlap from first card */
+.hero-destination-card:first-child {
+    margin-left: 0;
+}
+
+/* Tilted photo arrangement */
+.hero-destination-card:nth-child(1) {
+    rotate: -8deg;
+    translate: 0 18px;
+    z-index: 1;
+}
+
+.hero-destination-card:nth-child(2) {
+    rotate: -3deg;
+    translate: 0 -5px;
+    z-index: 2;
+}
+
+.hero-destination-card:nth-child(3) {
+    rotate: 3deg;
+    translate: 0 -5px;
+    z-index: 3;
+}
+
+.hero-destination-card:nth-child(4) {
+    rotate: 8deg;
+    translate: 0 18px;
+    z-index: 4;
+}
+
+/* Card image */
+.hero-destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+/* Text overlay */
+.hero-destination-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 45px 10px 20px;
+    text-align: center;
+
+    background: linear-gradient(
+        to top,
+        rgba(2, 12, 22, 0.96),
+        rgba(2, 12, 22, 0.55),
+        transparent
+    );
+}
+
+.hero-destination-label h3 {
+    color: white !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    margin: 0 0 6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-destination-label p {
+    color: white !important;
+    font-size: 13px !important;
+    margin: 0;
+}
+
+/* Hover effect */
+.hero-destination-card:hover {
+    transform: translateY(-18px) scale(1.08);
+    rotate: 0deg;
+    z-index: 20;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.55);
+}
+
+.hero-destination-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Fix animation conflict */
+@keyframes destinationReveal {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .hero-destinations {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-destination-card {
+        flex: 0 0 180px;
+        height: 300px;
+        margin-left: 0;
+    }
+
+    .hero-destination-card:nth-child(n) {
+        rotate: 0deg;
+        translate: 0 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .hero-destinations {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .hero-destination-card {
+        width: 100%;
+        height: 230px;
+        flex: none;
+        margin: 0;
+    }
+
+    .hero-destination-card:nth-child(n) {
+        rotate: 0deg;
+        translate: 0 0;
+    }
+
+    .hero-destination-card:hover {
+        transform: scale(1.03);
+    }
+}
+
+/* =====================================
+   ELEGANT TRAVEL HERO TYPOGRAPHY
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap');
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 4.2vw, 72px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+.hero-title .hero-highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: #40d9c7;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .hero-title {
+        font-size: 48px;
+        line-height: 0.95;
+    }
+}
