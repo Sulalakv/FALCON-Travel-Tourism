@@ -102,6 +102,19 @@ class Destination(models.Model):
 
 class Package(models.Model):
     title = models.CharField(max_length=100)
+    CATEGORY_CHOICES = [
+    ('hill_stations', 'Hill Stations'),
+    ('beaches', 'Beaches'),
+    ('heritage', 'Heritage'),
+    ('adventure', 'Adventure'),
+    ('international', 'International'),
+]
+
+    category = models.CharField(
+        max_length=20,
+        choices=CATEGORY_CHOICES,
+        default='adventure'
+    )
     description = models.TextField()
     location = models.CharField(max_length=100)
     duration = models.CharField(max_length=100, help_text="e.g. 1- Day Tour, 2-4 Days Tour, etc.")

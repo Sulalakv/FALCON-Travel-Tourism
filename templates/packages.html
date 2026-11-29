@@ -4,120 +4,444 @@
 {% block title %}Travel Packages - FALCON{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" type="text/css" href="{% static 'style/packages.css' %}" />
-    <style>
-        .packages-hero {
-            padding: 120px 0 60px 0;
-            background: linear-gradient(135deg, #0b3446 0%, #1d83ae 100%);
-            text-align: center;
-        }
-
-        .journey__container {
-            background-color: #0b3446;
-            padding: 60px 0;
-        }
-
-        .country__card {
-            background: #154b63;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .country__card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(64, 224, 208, 0.3);
-        }
-
-        .country__card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-
-        .country__name {
-            padding: 15px 20px;
-            color: #ffffff;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-    </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="{% static 'style/packages.css' %}" />
 {% endblock %}
 
 {% block content %}
-<div class="packages-hero">
-    <div class="container">
-        <h6 class="text-info text-uppercase fw-bold tracking-wide">EXPLORE THE WORLD</h6>
-        <h1 class="text-white fw-bold display-4 mb-3" style="text-shadow: 0 4px 10px rgba(0,0,0,0.5);">FEATURED PACKAGES</h1>
-        <p class="text-light lead max-w-700 mx-auto">Discover extraordinary destinations around the globe with Falcon handpicked travel bundles.</p>
-    </div>
-</div>   
 
-<!-- Featured Packages Cards Section -->
-<div class="py-5" style="background: #f4f6f9;">
-    <div class="container">
-        <div class="row g-4">
-            {% for package in packages %}
-            <div class="col-lg-4 col-md-6">
-                <div class="card h-100 border-0 shadow rounded-4 overflow-hidden bg-white">
-                    <div class="position-relative overflow-hidden" style="height: 240px;">
-                        <img src="{{ package.get_image_url }}" class="card-img-top w-100 h-100" alt="{{ package.title }}" style="object-fit: cover;">
-                        <span class="badge bg-info text-dark position-absolute top-0 end-0 m-3 px-3 py-2 fw-bold fs-6 shadow">${{ package.price }}</span>
-                    </div>
-                    <div class="card-body p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <h3 class="card-title fw-bold text-dark mb-2">{{ package.title }}</h3>
-                            <p class="text-muted small mb-3"><i class="fa-solid fa-location-dot me-2 text-info"></i>{{ package.location }} | <i class="fa-solid fa-clock me-1 text-info"></i>{{ package.duration }}</p>
-                            <p class="card-text text-secondary">{{ package.description }}</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
-                            <a href="{% url 'booking' %}?dest={{ package.destination.id }}" class="btn btn-info rounded-pill px-4 py-2 text-white fw-bold shadow" style="background-color: rgba(64, 224, 208, 1); border: none;">Book Now</a>
-                            <span class="text-info fw-bold small"><i class="fa-solid fa-star me-1"></i>4.9 Rating</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center py-5">
-                <h3>No Packages Available</h3>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</div>
+<!-- ================= PACKAGES HERO SLIDESHOW ================= -->
+<section class="packages-hero" id="packagesHero">
 
-<section class="journey__container">
-    <div class="container">
-      <div class="text-center mb-5">
-          <h2 class="section__title text-white display-5 fw-bold">Popular Destinations</h2>
-          <p class="section__subtitle text-info">Trending locations chosen by travellers worldwide</p>
-      </div>
-      
-      <div class="row g-4">
-        {% for package in packages %}
-        <div class="col-lg-4 col-md-6">
-            <div class="country__card">
-              <img src="{{ package.get_image_url }}" alt="{{ package.title }}" />
-              <div class="country__name">
-                <span><i class="ri-map-pin-2-fill text-info me-2"></i>{{ package.title }}, {{ package.location }}</span>
-                <a href="{% url 'booking' %}?dest={{ package.destination.id }}" class="btn btn-sm btn-outline-info text-white rounded-pill px-3">Book</a>
-              </div>
+    <!-- Background slides -->
+    <div class="hero-slides">
+
+        <div class="hero-slide active"
+            style="background-image: url(&quot;{% static 'public/packages-hero-1.jpg' %}&quot;)">
+        </div>
+
+        <div class="hero-slide"
+            style="background-image: url(&quot;{% static 'public/packages-hero-2.jpg' %}&quot;)">
+        </div>
+
+        <div class="hero-slide"
+            style="background-image: url(&quot;{% static 'public/packages-hero-3.jpeg' %}&quot;)">
+        </div>
+
+        <div class="hero-slide"
+            style="background-image: url(&quot;{% static 'public/packages-hero-4.jpg' %}&quot;)">
+        </div>
+
+    </div>
+
+    <!-- Dark overlay -->
+    <div class="hero-overlay"></div>
+
+
+    <!-- Hero content -->
+    <div class="packages-hero-content">
+
+        <span class="packages-eyebrow">
+            <i class="fa-solid fa-plane"></i>
+            DISCOVER YOUR NEXT JOURNEY
+        </span>
+
+        <h1 class="packages-hero-title">
+            <span class="hero-serif">Explore</span>
+            <span class="hero-serif">Extraordinary</span>
+            <span class="hero-script">Travel Packages</span>
+        </h1>
+
+        <p>
+            Discover breathtaking destinations, unforgettable experiences,
+            and thoughtfully curated journeys with Falcon Travel & Tourism.
+        </p>
+
+        <a href="#packages" class="hero-explore-btn">
+            Explore Packages
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <!-- Slide indicators -->
+    <div class="hero-slide-indicators">
+
+        <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        <button class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRUST FEATURES ================= -->
+<section class="packages-trust-section">
+    <div class="packages-trust-container">
+
+        <div class="trust-item">
+            <div class="trust-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <h4>Best Travel Experience</h4>
+                <p>Carefully curated journeys</p>
             </div>
         </div>
-        {% empty %}
-        <div class="col-lg-4 col-md-6">
-          <div class="country__card">
-            <img src="{% static 'public/country-1.jpg' %}" alt="country" />
-            <div class="country__name">
-              <span><i class="ri-map-pin-2-fill text-info me-2"></i>Santorini, Greece</span>
+
+        <div class="trust-item">
+            <div class="trust-icon">
+                <i class="fa-solid fa-headset"></i>
             </div>
-          </div>
+            <div>
+                <h4>Travel Assistance</h4>
+                <p>Support when you need it</p>
+            </div>
         </div>
-        {% endfor %}
-      </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h4>Easy Booking</h4>
+                <p>A simple booking experience</p>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">
+                <i class="fa-solid fa-earth-asia"></i>
+            </div>
+            <div>
+                <h4>Explore the World</h4>
+                <p>Discover amazing destinations</p>
+            </div>
+        </div>
+
     </div>
 </section>
+
+
+<!-- ================= PACKAGES SECTION ================= -->
+<section class="packages-listing-section" id="packages">
+
+    <div class="packages-section-header">
+
+        <span class="section-kicker">
+            <span class="kicker-line"></span>
+            OUR COLLECTION
+            <span class="kicker-line"></span>
+        </span>
+
+        <h2>Popular Travel Packages</h2>
+
+        <p>
+            Find your perfect getaway from our handpicked collection
+            of unforgettable travel experiences.
+        </p>
+
+    <div class="package-filter-container">
+
+        <button class="package-filter active" data-filter="all">
+            All Packages
+        </button>
+
+        <button class="package-filter" data-filter="hill_stations">
+            <i class="fa-solid fa-mountain"></i>
+            Hill Stations
+        </button>
+
+        <button class="package-filter" data-filter="beaches">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            Beaches
+        </button>
+
+        <button class="package-filter" data-filter="heritage">
+            <i class="fa-solid fa-landmark"></i>
+            Heritage
+        </button>
+
+        <button class="package-filter" data-filter="adventure">
+            <i class="fa-solid fa-bicycle"></i>
+            Adventure
+        </button>
+
+        <button class="package-filter" data-filter="international">
+            <i class="fa-solid fa-globe"></i>
+            International
+        </button>
+
+    </div>
+
+    </div>
+
+
+    <div class="packages-grid">
+
+        {% for package in packages %}
+
+        <div class="package-card" data-category="{{ package.category }}">
+
+            <!-- IMAGE -->
+            <div class="package-image-wrapper">
+
+                <img
+                    src="{{ package.get_image_url }}"
+                    alt="{{ package.title }}"
+                    class="package-image"
+                >
+
+                <div class="package-image-overlay"></div>
+
+                <div class="package-category">
+                    <i class="fa-solid fa-compass"></i>
+                    Travel Experience
+                </div>
+
+                <div class="package-price">
+                    <span class="price-label">Starting from</span>
+                    <span class="price-value">${{ package.price }}</span>
+                </div>
+
+            </div>
+
+
+            <!-- CARD CONTENT -->
+            <div class="package-card-content">
+
+                <h3>{{ package.title }}</h3>
+
+                <div class="package-meta">
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{ package.location }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-clock"></i>
+                        {{ package.duration }}
+                    </span>
+
+                </div>
+
+                <p class="package-description">
+                    {{ package.description }}
+                </p>
+
+
+                <!-- CARD FOOTER -->
+                <div class="package-card-footer">
+
+                    <a
+                        href="{% url 'booking' %}?dest={{ package.destination.id }}"
+                        class="package-book-btn"
+                    >
+                        Book This Trip
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <div class="package-highlight">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Explore</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="packages-empty-state">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-plane"></i>
+            </div>
+
+            <h3>No Packages Available</h3>
+
+            <p>We are preparing amazing travel experiences for you.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="filter-empty-state" id="filterEmptyState" style="display: none;">
+        <div class="empty-icon">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+
+        <h3>No Packages Found</h3>
+
+        <p>There are currently no packages available in this category.</p>
+    </div>
+
+</section>
+
+
+<!-- ================= CUSTOM TRIP BANNER ================= -->
+<section class="custom-trip-section">
+
+    <div class="custom-trip-banner">
+
+        <div class="custom-trip-content">
+
+            <span class="custom-trip-label">
+                YOUR JOURNEY, YOUR WAY
+            </span>
+
+            <h2>
+                <span class="trip-heading-serif">Dreaming of a Different</span>
+                <span class="trip-heading-script">Adventure?</span>
+            </h2>
+
+            <p>
+                Let your travel dreams take flight.
+                Discover destinations and create unforgettable memories.
+            </p>
+
+            <a href="#packages" class="custom-trip-btn">
+                Discover Your Journey
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="custom-trip-decoration">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ================= HERO SLIDESHOW =================
+
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+
+    if (slides.length > 0) {
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+
+            slides.forEach(slide => {
+                slide.classList.remove("active");
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove("active");
+            });
+
+            slides[index].classList.add("active");
+
+            if (dots[index]) {
+                dots[index].classList.add("active");
+            }
+
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetSlideshow() {
+            clearInterval(slideInterval);
+            startSlideshow();
+        }
+
+        dots.forEach((dot, index) => {
+
+            dot.addEventListener("click", function () {
+                if (index < slides.length) {
+                    showSlide(index);
+                    resetSlideshow();
+                }
+            });
+
+        });
+
+        showSlide(0);
+        startSlideshow();
+
+    }
+
+
+    // ================= PACKAGE FILTER =================
+
+    const filterButtons = document.querySelectorAll(".package-filter");
+    const packageCards = document.querySelectorAll(".package-card");
+    const emptyState = document.getElementById("filterEmptyState");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const selectedCategory = this.dataset.filter;
+            let visiblePackages = 0;
+
+            // Update active button
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            // Filter package cards
+            packageCards.forEach(card => {
+
+                const packageCategory = card.dataset.category;
+
+                if (
+                    selectedCategory === "all" ||
+                    packageCategory === selectedCategory
+                ) {
+
+                    card.style.display = "";
+                    visiblePackages++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            // Show empty state if no packages match
+            if (emptyState) {
+
+                emptyState.style.display =
+                    visiblePackages === 0 ? "block" : "none";
+
+            }
+
+        });
+
+    });
+
+});
+</script>
+
 {% endblock %}

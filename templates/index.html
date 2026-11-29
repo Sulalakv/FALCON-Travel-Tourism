@@ -4,6 +4,9 @@
 {% block title %}Falcon Travel - Fly Over The World{% endblock %}
 
 {% block extra_css %}
+
+    <!-- FontAwesome 5 Free Icons (Recommended CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css">
     <link rel="stylesheet" href="{% static 'style/swiper-bundle.min.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
@@ -16,28 +19,7 @@
 {% endblock %}
 
 {% block content %}
-    <!-- sheet1 (Hero Video Banner) -->
-
-    <!-- <div class="sheet1">
-        <div class="back-video">
-            <video src="{% static 'public/Project 3.mp4' %}" class="video1" id="video1" autoplay muted></video>
-            <video src="{% static 'public/project2.mp4' %}" class="video2" id="video2" autoplay muted></video>
-            <video src="{% static 'public/Project 1.mp4' %}" class="video3" id="video3" autoplay muted></video>
-        </div>
-        <div class="hero-overlay"></div>
-        <div class="content">
-            <div class="webname">FALCON</div>
-            <div class="discription">Fly Over The World</div>
-            <h1>Visit <span class="changecontent"></span></h1>
-           
-            <div class="buttons">
-                <a href="{% url 'packages' %}" class="btn hero-btn-primary">See More</a>
-                <a href="{% url 'booking' %}" class="btn hero-btn-outline">Book Now</a>
-            </div>
-        </div>
-    </div> -->
-
-
+    
     <!-- NEW STATIC HERO -->
 <section class="home-hero">
     <div class="hero-container">
@@ -434,121 +416,152 @@
 </section>
 
 
-    <!-- sheet6 (Services) -->
-    <div class="sheet6">
-        <div class="service">
-            <h1>Our Services</h1>
-            <div class="service-box">
-                {% for service in services %}
-                <div class="service-card">
+<!-- sheet6 (Services) -->
+<div class="sheet6">
+    <div class="service">
+        <div class="service-header">
+            <span class="service-eyebrow">What We Offer</span>
+            <h1>Our Travel Services</h1>
+        </div>
+
+        <div class="service-box">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-img-wrap">
                     <img src="{{ service.image_url }}" alt="{{ service.title }}">
-                    <div class="service-dtls">
-                        <h1>{{ service.title }}</h1>
-                        <p>{{ service.description }}</p>
-                    </div>
                 </div>
-                {% empty %}
-                <div class="service-card">
+                <div class="service-dtls">
+                    <h2>{{ service.title }}</h2>
+                    <p>{{ service.description }}</p>
+                    <a href="{% url 'home' %}#pakages" class="service-action">
+                        Explore <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="service-card">
+                <div class="service-img-wrap">
                     <img src="{% static 'public/service-1.jpg' %}" alt="cruise tickets">
-                    <div class="service-dtls">
-                        <h1>Cruise Ticket</h1>
-                        <p>Enjoy world-class amenities and stunning views with Falcon cruise. Book your cruise now.</p>
-                    </div>
                 </div>
-                <div class="service-card">
+                <div class="service-dtls">
+                    <h2>Cruise Ticket</h2>
+                    <p>Enjoy world-class amenities and stunning views with Falcon cruise lines. Book your cruise now.</p>
+                    <a href="{% url 'home' %}#pakages" class="service-action">
+                        Explore <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap">
                     <img src="{% static 'public/service-2.jpg' %}" alt="car booking">
-                    <div class="service-dtls">
-                        <h1>Car Booking</h1>
-                        <p>Affordable rates, no hidden costs. Best rental deals today.</p>
-                    </div>
                 </div>
-                {% endfor %}
+                <div class="service-dtls">
+                    <h2>Car Booking</h2>
+                    <p>Affordable rates, no hidden costs. Best rental vehicle deals with daily dropoff options.</p>
+                    <a href="{% url 'home' %}#pakages" class="service-action">
+                        Book Now <span class="arrow">→</span>
+                    </a>
+                </div>
             </div>
+            {% endfor %}
         </div>
     </div>
+</div>
+    
+<!-- Process Section -->
+<div class="container-xxl py-5 process">
+    <div class="container">
+        <div class="text-center pb-4 wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center process-eyebrow px-3">Process</h6>
+            <h1 class="mb-5 display-5 fw-bold text-dark">3 Easy Steps</h1>
+        </div>
 
-    <!-- Process Section -->
-    <div class="container-xxl py-5 process">
-        <div class="container">
-            <div class="text-center pb-4 wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="section-title bg-white text-center process-clr px-3">Process</h6>
-                <h1 class="mb-5 display-5 fw-bold text-dark">3 Easy Steps</h1>
-            </div>
-            <div class="row gy-5 gx-4 justify-content-center">
-                <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="position-relative border pt-5 pb-4 px-4 bg-white rounded shadow-sm">
-                        <div class="d-inline-flex align-items-center justify-content-center bg-clr rounded-circle position-absolute top-0 start-50 translate-middle shadow" style="width: 90px; height: 90px;">
-                            <i class="fa fa-globe fa-2x text-white"></i>
-                        </div>
-                        <h5 class="mt-4 fw-bold">Choose A Destination</h5>
-                        <hr class="w-25 mx-auto bg-clr mb-1">
-                        <hr class="w-50 mx-auto bg-clr mt-0">
-                        <p class="mb-0 text-muted">Find and pick the ultimate spots, with high grade packages tailored to support your exact requirements.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="position-relative border bdr-clr pt-5 pb-4 px-4 bg-white rounded shadow-sm">
-                        <div class="d-inline-flex align-items-center justify-content-center bg-clr rounded-circle position-absolute top-0 start-50 translate-middle shadow" style="width: 90px; height: 90px;">
-                            <i class="fa fa-dollar-sign fa-2x text-white"></i>
-                        </div>
-                        <h5 class="mt-4 fw-bold">Pay Online</h5>
-                        <hr class="w-25 mx-auto bg-clr mb-1">
-                        <hr class="w-50 mx-auto bg-clr mt-0">
-                        <p class="mb-0 text-muted">Secure and fast payment gateways that allow checkout processing with full privacy features built-in.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="position-relative border bdr-clr pt-5 pb-4 px-4 bg-white rounded shadow-sm">
-                        <div class="d-inline-flex align-items-center justify-content-center bg-clr rounded-circle position-absolute top-0 start-50 translate-middle shadow" style="width: 90px; height: 90px;">
-                            <i class="fa fa-plane fa-2x text-white"></i>
-                        </div>
-                        <h5 class="mt-4 fw-bold">Fly Today</h5>
-                        <hr class="w-25 mx-auto bg-clr mb-1">
-                        <hr class="w-50 mx-auto bg-clr mt-0">
-                        <p class="mb-0 text-muted">Complete your onboarding, get air tickets right in your inbox and start exploring the world immediately.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        <div class="row gy-5 gx-4 justify-content-center position-relative process-row">
+            <!-- Dotted Connection Line behind the top circles -->
+            <div class="d-none d-lg-block position-absolute process-line"></div>
 
-    <!-- Team Start -->
-    <div class="container-xxl py-5 team">
-        <div class="container">
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="section-title bg-white text-center process-clr px-3">Travel Guide</h6>
-                <h1 class="mb-5 display-5 fw-bold text-dark">Meet Our Guides</h1>
+            <!-- Step 1 -->
+            <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="position-relative pt-5 pb-4 px-4 bg-white rounded-4 card-shadow h-100">
+                    <div class="d-inline-flex align-items-center justify-content-center icon-bg rounded-circle position-absolute top-0 start-50 translate-middle" style="width: 86px; height: 86px;">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h5 class="mt-4 mb-2 fw-bold text-dark">Choose A Destination</h5>
+                    <p class="mb-0 text-muted px-2">Find and pick the ultimate spots, with high grade packages tailored to support your exact requirements.</p>
+                </div>
             </div>
-            <div class="row g-4">
-                {% for guide in guides %}
-                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="team-item bg-white rounded overflow-hidden shadow-sm">
-                        <div class="overflow-hidden" style="height: 260px;">
-                            <img class="img-fluid w-100 h-100" src="{{ guide.image_url }}" alt="{{ guide.name }}" style="object-fit: cover;">
-                        </div>
-                        <div class="position-relative d-flex justify-content-center" style="margin-top: -19px;">
-                            <a class="btn btn-square mx-1" href="{{ guide.facebook|default:'#' }}"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-square mx-1" href="{{ guide.twitter|default:'#' }}"><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-square mx-1" href="{{ guide.instagram|default:'#' }}"><i class="fab fa-instagram"></i></a>
-                        </div>
-                        <div class="text-center p-4">
-                            <h5 class="mb-1 fw-bold">{{ guide.name }}</h5>
-                            <small class="text-muted fw-bold">{{ guide.role }}</small>
-                        </div>
+
+            <!-- Step 2 -->
+            <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="position-relative pt-5 pb-4 px-4 bg-white rounded-4 card-shadow h-100">
+                    <div class="d-inline-flex align-items-center justify-content-center icon-bg rounded-circle position-absolute top-0 start-50 translate-middle" style="width: 86px; height: 86px;">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
                     </div>
+                    <h5 class="mt-4 mb-2 fw-bold text-dark">Pay Online</h5>
+                    <p class="mb-0 text-muted px-2">Secure and fast payment gateways that allow checkout processing with full privacy features built-in.</p>
                 </div>
-                {% empty %}
-                <div class="col-lg-3 col-md-6">
-                    <div class="team-item p-4 text-center">
-                        <h5>John Doe</h5>
-                        <small>Senior Expedition Coordinator</small>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="position-relative pt-5 pb-4 px-4 bg-white rounded-4 card-shadow h-100">
+                    <div class="d-inline-flex align-items-center justify-content-center icon-bg rounded-circle position-absolute top-0 start-50 translate-middle" style="width: 86px; height: 86px;">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                        </svg>
                     </div>
+                    <h5 class="mt-4 mb-2 fw-bold text-dark">Fly Today</h5>
+                    <p class="mb-0 text-muted px-2">Complete your onboarding, get air tickets right in your inbox and start exploring the world immediately.</p>
                 </div>
-                {% endfor %}
             </div>
         </div>
     </div>
-    <!-- Team End -->
+</div>
+
+<!-- Team Start -->
+<div class="container-xxl py-5 team">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center process-eyebrow px-3">Travel Guide</h6>
+            <h1 class="mb-5 display-5 fw-bold text-dark">Meet Our Guides</h1>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for guide in guides %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="team-item bg-white rounded overflow-hidden team-card-shadow h-100">
+                    <div class="overflow-hidden" style="height: 260px;">
+                        <img class="img-fluid w-100 h-100" src="{{ guide.image_url }}" alt="{{ guide.name }}" style="object-fit: cover;">
+                    </div>
+                    <div class="position-relative d-flex justify-content-center" style="margin-top: -19px;">
+                        <div class="d-flex p-1 rounded-pill bg-white shadow-sm">
+                            <a class="btn btn-square-custom mx-1" href="{{ guide.facebook|default:'#' }}"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-square-custom mx-1" href="{{ guide.twitter|default:'#' }}"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-square-custom mx-1" href="{{ guide.instagram|default:'#' }}"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4">
+                        <h5 class="mb-1 fw-bold text-dark">{{ guide.name }}</h5>
+                        <small class="text-muted fw-bold text-uppercase d-block" style="letter-spacing: 1px;">{{ guide.role }}</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-3 col-md-6 text-center">
+                <h5>No guides available.</h5>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+
 {% endblock %}
 
 {% block extra_js %}

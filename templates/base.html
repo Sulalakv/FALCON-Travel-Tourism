@@ -490,204 +490,374 @@
     }
 }
 
-
-        /* ==========================================
-           UNIVERSAL SOLID FOOTER STYLES
-           ========================================== */
-        .footer-section, 
-        .bg-dark-theme,
-        .footer {
-            background-color: #07222e !important;
-            color: #ffffff !important;
-            position: relative;
-            z-index: 10;
-            margin-top: 0 !important;
-        }
-
-        .footer h4,
-        .footer .footer-heading,
-        .ftr-h4 h4,
-        .footer-heading {
-            color: #40e0d0 !important;
-            font-size: 1.3rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-            margin-bottom: 1.25rem;
-        }
-
-        .footer .btn.btn-link,
-        .footer-link {
-            display: block;
-            color: rgba(255, 255, 255, 0.85) !important;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer .btn.btn-link:hover,
-        .footer-link:hover {
-            color: #40e0d0 !important;
-            padding-left: 6px;
-        }
-
-        .footer .btn-social,
-        .footer .btn.btn-social {
-            width: 38px;
-            height: 38px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: 1px solid rgba(64, 224, 208, 0.5);
-            color: #ffffff !important;
-            margin-right: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .footer .btn-social:hover,
-        .footer .btn.btn-social:hover {
-            background-color: #40e0d0 !important;
-            color: #07222e !important;
-            border-color: #40e0d0 !important;
-            transform: translateY(-3px);
-        }
-
-        .footer-gallery-img {
-            height: 65px;
-            width: 100%;
-            object-fit: cover;
-            border: 1px solid rgba(64, 224, 208, 0.3);
-            transition: transform 0.3s ease;
-        }
-
-        .footer-gallery-img:hover {
-            transform: scale(1.08);
-        }
-
-        .footer-newsletter-input,
-        .ftr-btn input {
-            background-color: rgba(255, 255, 255, 0.95) !important;
-            color: #111111 !important;
-            border-radius: 30px !important;
-            border: 1px solid rgba(64, 224, 208, 0.5) !important;
-            font-size: 0.95rem;
-        }
-
-        .footer-newsletter-btn,
-        .ftr-btn button {
-            background-color: #40e0d0 !important;
-            color: #07222e !important;
-            font-weight: 700 !important;
-            border-radius: 25px !important;
-            padding: 8px 22px !important;
-            border: none !important;
-        }
-
-        .footer-newsletter-btn:hover,
-        .ftr-btn button:hover {
-            background-color: #ffffff !important;
-            color: #07222e !important;
-        }
-
-        .footer-menu a {
-            color: rgba(255, 255, 255, 0.75);
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .footer-menu a:hover {
-            color: #40e0d0;
-        }
+/* ==========================================
+   FALCON TRAVEL - COMMON FOOTER DESIGN
+   ========================================== */
 
 
+/* ---------- FOOTER BACKGROUND ---------- */
 
-/* =========================================
-   FALCON - COMMON FOOTER DESIGN
-   Applied across all pages
-========================================= */
+.footer,
+.footer-section,
+.bg-dark-theme {
+    background-color: #07222e !important;
+    color: #ffffff !important;
 
-.footer .btn.btn-social {
-    margin-right: 5px;
-    width: 35px;
-    height: 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--light);
-    font-weight: normal;
-    border: 1px solid rgba(64, 224, 208);
-    border-radius: 35px;
-    transition: .3s;
+    position: relative;
+    z-index: 10;
+
+    margin-top: 0 !important;
 }
 
-.footer .btn.btn-social:hover {
-    color: var(--primary);
+
+/* ---------- FOOTER HEADINGS ---------- */
+
+.footer h4,
+.footer .footer-heading,
+.ftr-h4 h4,
+.footer-heading {
+    color: #40e0d0 !important;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+    margin-bottom: 1.25rem;
 }
 
-.footer .btn.btn-link {
+
+/* ---------- FOOTER LINKS ---------- */
+
+.footer .btn.btn-link,
+.footer-link {
     display: block;
-    margin-bottom: 5px;
+
+    color: rgba(255, 255, 255, 0.85) !important;
+
+    margin-bottom: 8px;
     padding: 0;
-    text-align: left;
-    color: #FFFFFF;
-    font-size: 15px;
+
+    font-size: 0.95rem;
     font-weight: normal;
+
+    text-align: left;
+    text-decoration: none;
+
     text-transform: capitalize;
-    transition: .3s;
+
+    transition: all 0.3s ease;
 }
+
+
+/* Link arrow */
 
 .footer .btn.btn-link::before {
-    position: relative;
     content: "\f105";
+
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
+
+    position: relative;
+
     margin-right: 10px;
 }
 
-.footer .btn.btn-link:hover {
-    letter-spacing: 1px;
+
+/* Link hover */
+
+.footer .btn.btn-link:hover,
+.footer-link:hover {
+    color: #40e0d0 !important;
+
+    padding-left: 6px;
+
+    letter-spacing: 0.5px;
+
     box-shadow: none;
 }
 
-.footer .copyright {
-    padding: 25px 0;
-    font-size: 15px;
-    border-top: 1px solid rgba(256, 256, 256, .1);
+
+/* ---------- SOCIAL ICONS ---------- */
+
+.footer .btn-social,
+.footer .btn.btn-social {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(64, 224, 208, 0.5);
+
+    color: #ffffff !important;
+
+    margin-right: 8px;
+
+    text-decoration: none;
+
+    font-weight: normal;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    transition: all 0.3s ease;
 }
 
-.footer .copyright a {
-    color: var(--light);
+
+/* Social hover */
+
+.footer .btn-social:hover,
+.footer .btn.btn-social:hover {
+    background-color: #40e0d0 !important;
+
+    color: #07222e !important;
+
+    border-color: #40e0d0 !important;
+
+    transform: translateY(-3px);
 }
 
-.footer .footer-menu a {
+
+/* ---------- FOOTER GALLERY ---------- */
+
+.footer-gallery {
+    row-gap: 10px;
+}
+
+
+.footer-gallery .col-4 {
+    display: flex;
+}
+
+
+.footer-gallery-img {
+    display: block;
+
+    width: 100%;
+    height: 75px;
+
+    object-fit: cover;
+    object-position: center;
+
+    padding: 4px;
+
+    background-color: #edf4f8;
+
+    border: 1px solid rgba(64, 224, 208, 0.3);
+
+    border-radius: 5px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Gallery hover */
+
+.footer-gallery-img:hover {
+    transform: scale(1.05);
+
+    border-color: #40e0d0;
+
+    box-shadow: 0 5px 15px rgba(64, 224, 208, 0.2);
+}
+
+
+/* ---------- NEWSLETTER INPUT ---------- */
+
+.footer-newsletter-input,
+.ftr-btn input {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+
+    color: #111111 !important;
+
+    border-radius: 30px !important;
+
+    border: 1px solid rgba(64, 224, 208, 0.5) !important;
+
+    font-size: 0.95rem;
+}
+
+
+/* Newsletter input focus */
+
+.footer-newsletter-input:focus,
+.ftr-btn input:focus {
+    border-color: #40e0d0 !important;
+
+    box-shadow: 0 0 0 0.15rem rgba(64, 224, 208, 0.2) !important;
+
+    outline: none;
+}
+
+
+/* ---------- NEWSLETTER BUTTON ---------- */
+
+.footer-newsletter-btn,
+.ftr-btn button {
+    background-color: #40e0d0 !important;
+
+    color: #07222e !important;
+
+    font-weight: 700 !important;
+
+    border-radius: 25px !important;
+
+    padding: 8px 22px !important;
+
+    border: none !important;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Newsletter button hover */
+
+.footer-newsletter-btn:hover,
+.ftr-btn button:hover {
+    background-color: #ffffff !important;
+
+    color: #07222e !important;
+}
+
+
+/* ---------- FOOTER BOTTOM NAVIGATION ---------- */
+
+.footer-menu a {
+    color: rgba(255, 255, 255, 0.75);
+
+    text-decoration: none;
+
+    margin-left: 20px;
     margin-right: 15px;
+
     padding-right: 15px;
-    border-right: 1px solid rgba(255, 255, 255, .1);
+
+    font-size: 0.9rem;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+    transition: all 0.3s ease;
 }
 
-.footer .footer-menu a:last-child {
+
+/* Navigation hover */
+
+.footer-menu a:hover {
+    color: #40e0d0;
+}
+
+
+/* Remove divider from final link */
+
+.footer-menu a:last-child {
     margin-right: 0;
     padding-right: 0;
+
     border-right: none;
 }
 
-.ftr-btn button {
-    background-color: rgba(64, 224, 208);
+
+/* ---------- COPYRIGHT ---------- */
+
+.footer .copyright {
+    padding: 25px 0;
+
+    font-size: 15px;
+
+    border-top: 1px solid rgba(256, 256, 256, 0.1);
 }
 
-.ftr-btn input {
-    border-color: rgba(64, 224, 208);
+
+/* Copyright link */
+
+.footer .copyright a {
+    color: #ffffff;
 }
 
-.ftr-h4 h4 {
-    color: rgba(64, 224, 208);
+
+/* ---------- RESPONSIVE FOOTER ---------- */
+
+@media (max-width: 768px) {
+
+    .footer-menu a {
+        margin-left: 10px;
+        margin-right: 10px;
+
+        padding-right: 10px;
+
+        font-size: 0.85rem;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    /* Footer headings */
+
+    .footer h4,
+    .footer .footer-heading,
+    .ftr-h4 h4,
+    .footer-heading {
+        font-size: 1.15rem;
+
+        margin-bottom: 1rem;
+    }
+
+
+    /* Social icons */
+
+    .footer .btn-social,
+    .footer .btn.btn-social {
+        width: 36px;
+        height: 36px;
+
+        margin-right: 5px;
+    }
+
+
+    /* Gallery */
+
+    .footer-gallery-img {
+        height: 70px;
+    }
+
+
+    /* Bottom navigation */
+
+    .footer-menu {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 5px;
+    }
+
+    .footer-menu a {
+        margin: 5px;
+        padding-right: 10px;
+
+        font-size: 0.85rem;
+    }
+
+
+    /* Copyright */
+
+    .footer .copyright {
+        padding: 20px 0;
+
+        font-size: 14px;
+    }
+
 }
 
     </style>
@@ -831,29 +1001,51 @@
                         <a class="btn btn-outline-light btn-social" href="#"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
+
                 <div class="col-lg-3 col-md-6">
-                    <h4 class="footer-heading mb-3">Gallery</h4>
-                    <div class="row g-2 pt-2">
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'img/package-1.jpg' %}" alt="Gallery 1">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'img/package-2.jpg' %}" alt="Gallery 2">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'img/package-3.jpg' %}" alt="Gallery 3">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'public/box1.jpg' %}" alt="Gallery 4">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'public/box2.jpg' %}" alt="Gallery 5">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1 rounded" src="{% static 'public/box3.jpg' %}" alt="Gallery 6">
-                        </div>
-                    </div>
-                </div>
+        <h4 class="footer-heading mb-3">Gallery</h4>
+
+        <div class="row g-2 pt-2 footer-gallery">
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'img/package-1.jpg' %}"
+                    alt="Gallery 1">
+            </div>
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'img/package-2.jpg' %}"
+                    alt="Gallery 2">
+            </div>
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'img/package-3.jpg' %}"
+                    alt="Gallery 3">
+            </div>
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'public/box1.jpg' %}"
+                    alt="Gallery 4">
+            </div>
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'public/box2.jpg' %}"
+                    alt="Gallery 5">
+            </div>
+
+            <div class="col-4">
+                <img class="footer-gallery-img"
+                    src="{% static 'public/box3.jpg' %}"
+                    alt="Gallery 6">
+            </div>
+
+        </div>
+    </div>
+
                 <div class="col-lg-3 col-md-6">
                     <h4 class="footer-heading mb-3">Newsletter</h4>
                     <p>Subscribe to our newsletter for latest updates and special travel offers.</p>
