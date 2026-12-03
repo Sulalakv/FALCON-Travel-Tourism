@@ -1,5 +1,6 @@
 import uuid
 from decimal import Decimal
+from typing import Optional
 from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
@@ -19,7 +20,7 @@ class UserProfile(models.Model):
         return f"Profile of {self.user.username}"
 
     @property
-    def avatar_url(self):
+    def avatar_url(self) -> Optional[str]:
         if self.avatar and hasattr(self.avatar, 'url'):
             return self.avatar.url
         return None
@@ -45,7 +46,7 @@ class Destination(models.Model):
         return self.name
 
     @property
-    def image_url(self):
+    def image_url(self) -> str:
         # 1. Use uploaded image if available
         if self.image and self.image.url:
             return self.image.url
@@ -57,7 +58,7 @@ class Destination(models.Model):
             return static('public/island-3542290_1280.jpg')
 
         elif 'srinagar' in name:
-            return static('public/Moonar.png')
+            return static('public/Moonnar.png')
 
         elif 'wayanad' in name:
             return static('public/MNNR.jpg')
@@ -96,7 +97,7 @@ class Destination(models.Model):
         return static('public/hero-bg.png')
 
     @property
-    def get_image_url(self):
+    def get_image_url(self) -> str:
         return self.image_url
 
 
@@ -130,7 +131,7 @@ class Package(models.Model):
 
   
     @property
-    def get_image_url(self):
+    def get_image_url(self) -> str:
         # Use uploaded image if available
         if self.image and hasattr(self.image, 'url'):
             return self.image.url
@@ -184,12 +185,12 @@ class Package(models.Model):
         return static('public/thailand.jpg')
     
     @property
-    def booked_slots(self):
+    def booked_slots(self) -> int:
         active_bookings = self.bookings.exclude(status='cancelled')
         return sum(b.num_guests for b in active_bookings)
 
     @property
-    def available_slots(self):
+    def available_slots(self) -> int:
         return max(0, self.max_slots - self.booked_slots)
 
 
@@ -227,10 +228,11 @@ class Booking(models.Model):
             self.booking_code = f"FLC-{uuid.uuid4().hex[:6].upper()}"
         
         # Calculate dynamic price
-        if self.package and self.package.price:
-            self.total_price = Decimal(str(self.package.price)) * Decimal(str(self.num_guests or 1))
+        guests = Decimal(str(self.num_guests or 1))
+        if self.package is not None and self.package.price is not None:
+            self.total_price = Decimal(str(self.package.price)) * guests
         elif not self.total_price:
-            self.total_price = Decimal("100.00") * Decimal(str(self.num_guests or 1))
+            self.total_price = Decimal("100.00") * guests
 
         if self.package and not self.destination:
             self.destination = self.package.destination
@@ -270,7 +272,7 @@ class Guide(models.Model):
         return f"{self.name} ({self.role})"
 
     @property
-    def image_url(self):
+    def image_url(self) -> str:
         if self.image and hasattr(self.image, 'url'):
             return self.image.url
         return static(self.image_static)
@@ -285,5 +287,5 @@ class Service(models.Model):
         return self.title
 
     @property
-    def image_url(self):
+    def image_url(self) -> str:
         return static(self.image_static)

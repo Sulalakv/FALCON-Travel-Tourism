@@ -5,6 +5,7 @@ Configured for production deployment with PostgreSQL, WhiteNoise, Environment Va
 
 import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 
 # Load environment variables if python-dotenv is available
 try:
@@ -17,12 +18,17 @@ except ImportError:
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security Settings
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-^mphr)x&g=e0(tbg%)o$&q4d2zn8#m+95h4holk!g7!rj*%62y'
-)
-
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 't')
+
+_DEFAULT_DEV_SECRET_KEY = 'django-insecure-^mphr)x&g=e0(tbg%)o$&q4d2zn8#m+95h4holk!g7!rj*%62y'
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = _DEFAULT_DEV_SECRET_KEY
+    else:
+        raise ImproperlyConfigured(
+            'The SECRET_KEY environment variable must be set when DEBUG is False.'
+        )
 
 ALLOWED_HOSTS_ENV = os.environ.get(
     'ALLOWED_HOSTS',
@@ -43,9 +49,22 @@ CSRF_TRUSTED_ORIGINS = [
     'http://localhost:8000',
 ]
 if RENDER_EXTERNAL_HOSTNAME:
-    CSRF_TRUSTED_ORIGINS.append(
-        f'https://{RENDER_EXTERNAL_HOSTNAME}'
-    )
+    origin = f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
+
+CSRF_TRUSTED_ORIGINS_ENV = os.environ.get('CSRF_TRUSTED_ORIGINS', '')
+for origin in CSRF_TRUSTED_ORIGINS_ENV.split(','):
+    origin = origin.strip()
+    if origin and origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
+
+if not DEBUG:
+    for host in ALLOWED_HOSTS:
+        if host not in ('127.0.0.1', 'localhost', '*'):
+            origin = f'https://{host.lstrip(".")}'
+            if origin not in CSRF_TRUSTED_ORIGINS:
+                CSRF_TRUSTED_ORIGINS.append(origin)
 
 # Application definition
 INSTALLED_APPS = [
@@ -152,7 +171,14 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 
 # Media files (User uploads)
 MEDIA_URL = '/media/'
@@ -185,7 +211,9 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_SSL_REDIRECT = True
-    SECURE_HSTS_SECONDS = 31536000
+    SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'True').lower() in ('true', '1', 't')
+    SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '31536000'))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'

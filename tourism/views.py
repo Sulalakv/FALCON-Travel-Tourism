@@ -1,8 +1,53 @@
+import re
 from django.shortcuts import render, redirect
 from django.db import transaction
 from django.contrib import messages
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.utils.http import url_has_allowed_host_and_scheme
 from .models import Destination, Package, Booking, ContactMessage, Guide, Service, NewsletterSubscriber
 from .forms import BookingForm, ContactForm, NewsletterForm
+
+
+DURATION_BUCKETS = {
+    'day-1': (1, 1),
+    '2-4 days': (2, 4),
+    '5-7 days': (5, 7),
+    '7+ days': (7, None),
+}
+
+
+def _normalize_duration_param(duration: str) -> str:
+    if duration == '7  days':
+        return '7+ days'
+    return duration
+
+
+def _package_matches_duration(pkg_duration: str, selected_duration: str) -> bool:
+    bucket = DURATION_BUCKETS.get(selected_duration)
+    if bucket is None:
+        return True
+
+    day_part = (pkg_duration or '').split('/')[0]
+    numbers = [int(n) for n in re.findall(r'\d+', day_part)]
+    if not numbers:
+        return False
+
+    min_days = numbers[0]
+    if '+' in day_part:
+        max_days = None
+    elif len(numbers) >= 2:
+        max_days = numbers[1]
+    else:
+        max_days = numbers[0]
+
+    bucket_min, bucket_max = bucket
+    if max_days is not None and max_days < bucket_min:
+        return False
+    if bucket_max is not None and min_days > bucket_max:
+        return False
+    return True
+
 
 def home_view(request):
     destinations = Destination.objects.all()
@@ -13,7 +58,7 @@ def home_view(request):
     
     where_to = request.GET.get('where_to', '').strip()
     destination_select = request.GET.get('destination_select', '').strip()
-    duration = request.GET.get('duration', '').strip()
+    duration = _normalize_duration_param(request.GET.get('duration', '').strip())
     
     filtered_packages = packages
     is_searched = False
@@ -28,14 +73,14 @@ def home_view(request):
             filtered_packages = filtered_packages.filter(destination__name__iexact=destination_select)
             
         if duration and duration != 'duration':
-            if duration == 'day-1':
-                filtered_packages = filtered_packages.filter(duration__icontains='1')
-            elif duration == '2-4 days':
-                filtered_packages = filtered_packages.filter(duration__icontains='2') | filtered_packages.filter(duration__icontains='3') | filtered_packages.filter(duration__icontains='4')
-            elif duration == '5-7 days':
-                filtered_packages = filtered_packages.filter(duration__icontains='5') | filtered_packages.filter(duration__icontains='6') | filtered_packages.filter(duration__icontains='7')
-            elif duration == '7+ days':
-                filtered_packages = filtered_packages.filter(duration__icontains='7') | filtered_packages.filter(duration__icontains='8') | filtered_packages.filter(duration__icontains='10') | filtered_packages.filter(duration__icontains='14')
+            if duration in DURATION_BUCKETS:
+                matching_ids = [
+                    pkg.id for pkg in filtered_packages
+                    if _package_matches_duration(pkg.duration, duration)
+                ]
+                filtered_packages = filtered_packages.filter(id__in=matching_ids)
+            else:
+                filtered_packages = filtered_packages.none()
 
     context = {
         'destinations': destinations,
@@ -185,13 +230,23 @@ def contact_view(request):
 
 def newsletter_subscribe_view(request):
     if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
-        if email:
-            subscriber, created = NewsletterSubscriber.objects.get_or_create(email=email)
-            if created:
-                messages.success(request, "Thank you for subscribing to Falcon Travel newsletter!")
-            else:
-                messages.info(request, "You are already subscribed to our newsletter!")
-        else:
+        email = request.POST.get('email', '').strip().lower()
+        try:
+            validate_email(email)
+        except ValidationError:
             messages.error(request, "Please provide a valid email address.")
-    return redirect(request.META.get('HTTP_REFERER', 'home'))
+        else:
+            if NewsletterSubscriber.objects.filter(email__iexact=email).exists():
+                messages.info(request, "You are already subscribed to our newsletter!")
+            else:
+                NewsletterSubscriber.objects.create(email=email)
+                messages.success(request, "Thank you for subscribing to Falcon Travel newsletter!")
+
+    referer = request.META.get('HTTP_REFERER', '')
+    if referer and url_has_allowed_host_and_scheme(
+        referer,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(referer)
+    return redirect('home')

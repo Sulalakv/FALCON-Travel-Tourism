@@ -49,10 +49,14 @@ try:
         class Meta:
             model = Package
             fields = [
-                'id', 'title', 'description', 'location', 'duration',
+                'id', 'title', 'category', 'description', 'location', 'duration',
                 'destination', 'destination_name', 'price', 'max_slots',
                 'available_slots', 'booked_slots', 'is_featured', 'image_url'
             ]
+
+
+    class BookingCancelSerializer(serializers.Serializer):
+        cancellation_reason = serializers.CharField(required=False, allow_blank=True)
 
 
     class BookingSerializer(serializers.ModelSerializer):
@@ -116,4 +120,5 @@ except ImportError:
     class UserSerializer: pass
     class DestinationSerializer: pass
     class PackageSerializer: pass
+    class BookingCancelSerializer: pass
     class BookingSerializer: pass

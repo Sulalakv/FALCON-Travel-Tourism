@@ -7,7 +7,22 @@ try:
     from rest_framework import generics, permissions, status
     from rest_framework.views import APIView
     from rest_framework.response import Response
-    from .serializers import DestinationSerializer, PackageSerializer, BookingSerializer, UserSerializer, UserProfileSerializer
+    from .serializers import (
+        DestinationSerializer,
+        PackageSerializer,
+        BookingSerializer,
+        BookingCancelSerializer,
+        UserSerializer,
+        UserProfileSerializer,
+    )
+
+    try:
+        from drf_spectacular.utils import extend_schema
+    except ImportError:
+        def extend_schema(*args, **kwargs):
+            def decorator(func):
+                return func
+            return decorator
 
     class DestinationListAPIView(generics.ListAPIView):
         queryset = Destination.objects.all()
@@ -79,7 +94,12 @@ try:
 
     class BookingCancelAPIView(APIView):
         permission_classes = [permissions.IsAuthenticated]
+        serializer_class = BookingSerializer
 
+        @extend_schema(
+            request=BookingCancelSerializer,
+            responses=BookingSerializer,
+        )
         def post(self, request, pk):
             booking = get_object_or_404(Booking, pk=pk, user=request.user)
             if booking.status in ['cancelled', 'completed']:
@@ -87,7 +107,7 @@ try:
                     {'error': f'Booking is already {booking.status}.'},
                     status=status.HTTP_400_BAD_REQUEST
                 )
-            reason = request.data.get('cancellation_reason', 'Cancelled via API')
+            reason = request.data.get('cancellation_reason') or 'Cancelled via API'
             booking.status = 'cancelled'
             booking.cancellation_reason = reason
             booking.save()
@@ -96,11 +116,17 @@ try:
 
     class UserProfileAPIView(APIView):
         permission_classes = [permissions.IsAuthenticated]
+        serializer_class = UserProfileSerializer
 
+        @extend_schema(responses=UserSerializer)
         def get(self, request):
             serializer = UserSerializer(request.user)
             return Response(serializer.data)
 
+        @extend_schema(
+            request=UserProfileSerializer,
+            responses=UserProfileSerializer,
+        )
         def put(self, request):
             profile, _ = UserProfile.objects.get_or_create(user=request.user)
             serializer = UserProfileSerializer(profile, data=request.data, partial=True)

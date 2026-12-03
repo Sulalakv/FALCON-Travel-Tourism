@@ -45,8 +45,8 @@ class UserRegistrationForm(forms.ModelForm):
         }
 
     def clean_email(self):
-        email = self.cleaned_data.get('email')
-        if User.objects.filter(email=email).exists():
+        email = (self.cleaned_data.get('email') or '').strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("An account with this email already exists.")
         return email
 
@@ -88,6 +88,15 @@ class UserProfileForm(forms.ModelForm):
             'passport_number': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Optional Passport/ID'}),
             'avatar': forms.FileInput(attrs={'class': 'form-control'}),
         }
+
+    def clean_email(self):
+        email = (self.cleaned_data.get('email') or '').strip().lower()
+        qs = User.objects.filter(email__iexact=email)
+        if self.instance and self.instance.user_id:
+            qs = qs.exclude(pk=self.instance.user_id)
+        if qs.exists():
+            raise forms.ValidationError("An account with this email already exists.")
+        return email
 
 
 class BookingForm(forms.ModelForm):

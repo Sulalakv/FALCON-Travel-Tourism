@@ -1,9 +1,13 @@
+from decimal import Decimal
+from pathlib import Path
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse, resolve
 from django.contrib.auth.models import User
 from rest_framework.test import APIClient
 
-from .models import Booking, Destination, Package
+from .models import Booking, Destination, NewsletterSubscriber, Package
+from .serializers import PackageSerializer
 from .views import gallery_view
 
 
@@ -281,7 +285,9 @@ class GalleryPageViewTestCase(TestCase):
 
     def test_gallery_page_content_and_elements(self):
         response = self.client.get(reverse('gallery'))
-        self.assertContains(response, 'PHOTO & DESTINATION GALLERY')
+        self.assertContains(response, 'DESTINATION SHOWCASE')
+        self.assertContains(response, 'Photo &amp; Destination')
+        self.assertContains(response, 'Gallery')
         self.assertContains(response, '3D INTERACTIVE HIGHLIGHTS')
         self.assertContains(response, 'Destinations & Beaches')
         self.assertContains(response, 'Landmarks & Heritage')
@@ -312,4 +318,172 @@ class GalleryPageViewTestCase(TestCase):
         self.assertContains(response, 'scroll-margin-top')
         self.assertContains(response, '@media (max-width: 768px)')
         self.assertContains(response, '@media (max-width: 480px)')
+
+
+class BackendAuditFixesTestCase(TestCase):
+
+    def setUp(self):
+        self.dest_srinagar = Destination.objects.create(
+            name='Srinagar',
+            description='Kashmir valley',
+            is_popular=True,
+        )
+        self.pkg_1d = Package.objects.create(
+            title='One Day Tour',
+            category='adventure',
+            description='Day tour',
+            location='Local',
+            duration='1- Day Tour',
+            destination=self.dest_srinagar,
+            price=Decimal('100.00'),
+            is_featured=True,
+        )
+        self.pkg_2d = Package.objects.create(
+            title='Two Day Retreat',
+            category='beaches',
+            description='2D/1N',
+            location='Alleppey',
+            duration='2 Days / 1 Night',
+            destination=self.dest_srinagar,
+            price=Decimal('200.00'),
+            is_featured=True,
+        )
+        self.pkg_5d = Package.objects.create(
+            title='Five Day Escape',
+            category='hill_stations',
+            description='5D/4N',
+            location='Kashmir',
+            duration='5 Days / 4 Nights',
+            destination=self.dest_srinagar,
+            price=Decimal('500.00'),
+            is_featured=True,
+        )
+        self.pkg_10d = Package.objects.create(
+            title='Ten Day Expedition',
+            category='international',
+            description='10D/9N',
+            location='Europe',
+            duration='10 Days / 9 Nights',
+            destination=self.dest_srinagar,
+            price=Decimal('1200.00'),
+            is_featured=True,
+        )
+
+    def test_home_duration_filters_match_exact_day_ranges(self):
+        res_1d = self.client.get(reverse('home'), {'duration': 'day-1'})
+        self.assertEqual(
+            list(res_1d.context['packages']),
+            [self.pkg_1d],
+        )
+
+        res_2_4 = self.client.get(reverse('home'), {'duration': '2-4 days'})
+        self.assertEqual(
+            list(res_2_4.context['packages']),
+            [self.pkg_2d],
+        )
+
+        res_5_7 = self.client.get(reverse('home'), {'duration': '5-7 days'})
+        self.assertEqual(
+            list(res_5_7.context['packages']),
+            [self.pkg_5d],
+        )
+
+        res_7_plus = self.client.get(reverse('home'), {'duration': '7+ days'})
+        self.assertEqual(
+            list(res_7_plus.context['packages']),
+            [self.pkg_10d],
+        )
+
+        # Also handle unencoded '+' decoded by query string parser as space
+        res_7_space = self.client.get('/?duration=7+ days')
+        self.assertEqual(
+            list(res_7_space.context['packages']),
+            [self.pkg_10d],
+        )
+
+    def test_srinagar_fallback_static_image_exists(self):
+        url = self.dest_srinagar.image_url
+        rel_path = url.removeprefix(settings.STATIC_URL)
+        self.assertTrue((Path(settings.BASE_DIR) / 'static' / rel_path).exists())
+
+    def test_zero_price_package_booking_calculation(self):
+        free_pkg = Package.objects.create(
+            title='Complimentary Tour',
+            category='adventure',
+            description='Free promo',
+            location='Local',
+            duration='1 Day',
+            destination=self.dest_srinagar,
+            price=Decimal('0.00'),
+        )
+        booking = Booking.objects.create(
+            package=free_pkg,
+            name='Free Guest',
+            email='free@example.com',
+            num_guests=3,
+            date_time='2026-12-20 10:00',
+        )
+        self.assertEqual(booking.total_price, Decimal('0.00'))
+
+    def test_package_serializer_includes_category(self):
+        data = PackageSerializer(self.pkg_5d).data
+        self.assertIn('category', data)
+        self.assertEqual(data['category'], 'hill_stations')
+
+    def test_openapi_schema_includes_profile_and_cancel_endpoints(self):
+        response = self.client.get('/api/schema/?format=json')
+        self.assertEqual(response.status_code, 200)
+        schema = response.json()
+        paths = schema.get('paths', {})
+        self.assertIn('/api/v1/profile/', paths)
+        self.assertIn('/api/v1/bookings/{id}/cancel/', paths)
+
+    def test_newsletter_validates_email_and_case_insensitive_duplicates(self):
+        bad_resp = self.client.post(
+            reverse('newsletter_subscribe'),
+            {'email': 'not-an-email'},
+        )
+        self.assertEqual(bad_resp.status_code, 302)
+        self.assertEqual(NewsletterSubscriber.objects.count(), 0)
+
+        good_resp = self.client.post(
+            reverse('newsletter_subscribe'),
+            {'email': 'User@Example.COM'},
+        )
+        self.assertEqual(good_resp.status_code, 302)
+        self.assertEqual(NewsletterSubscriber.objects.count(), 1)
+        self.assertEqual(
+            NewsletterSubscriber.objects.first().email,
+            'user@example.com',
+        )
+
+        dup_resp = self.client.post(
+            reverse('newsletter_subscribe'),
+            {'email': 'user@example.com'},
+        )
+        self.assertEqual(dup_resp.status_code, 302)
+        self.assertEqual(NewsletterSubscriber.objects.count(), 1)
+
+    def test_registration_rejects_case_insensitive_duplicate_email(self):
+        User.objects.create_user(
+            username='existing',
+            email='alice@example.com',
+            password='Password123!',
+        )
+        response = self.client.post(reverse('register'), {
+            'username': 'newuser',
+            'first_name': 'Alice',
+            'last_name': 'Clone',
+            'email': 'Alice@Example.COM',
+            'password': 'Password123!',
+            'confirm_password': 'Password123!',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(User.objects.filter(username='newuser').exists())
+
+    def test_storages_configured_for_whitenoise(self):
+        self.assertEqual(
+            settings.STORAGES['staticfiles']['BACKEND'],
+            'whitenoise.storage.CompressedStaticFilesStorage',
+        )
 
