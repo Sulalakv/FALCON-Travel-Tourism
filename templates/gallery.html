@@ -1,11 +1,19 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block extra_head %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+{% endblock %}
+
 {% block title %}Photo & Destination Gallery - FALCON{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* ==========================================================================
+      /* ==========================================================================
        GALLERY PAGE CUSTOM STYLES
        ========================================================================== */
     :root {
@@ -34,190 +42,523 @@
         scroll-margin-top: 110px;
     }
 
-    /* Hero Banner */
-    .gallery-hero {
-        padding: 160px 0 65px 0;
-        background: linear-gradient(135deg, #07222e 0%, #0b3446 60%, #154b63 100%);
-        text-align: center;
-        color: #ffffff;
-        position: relative;
-        overflow: hidden;
-    }
 
-    .gallery-hero::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: radial-gradient(circle at 80% 20%, rgba(64, 224, 208, 0.15), transparent 45%),
-                    radial-gradient(circle at 20% 80%, rgba(29, 131, 174, 0.2), transparent 50%);
-        pointer-events: none;
-    }
 
-    .gallery-badge {
-        display: inline-block;
-        color: var(--gallery-primary);
-        font-weight: 700;
-        font-size: 0.85rem;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 12px;
-    }
+/* =========================================
+   GALLERY HERO BANNER (SCOPED)
+========================================= */
+.gallery-hero {
+  position: relative;
+  width: 100%;
+  min-height: 810px;
+  padding: 135px 0 155px;
+  background-color: #05262f;
+  font-family: 'Montserrat', sans-serif;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 110px;
+}
 
-    .gallery-title {
-        font-size: clamp(2rem, 5vw, 3.2rem);
-        font-weight: 800;
-        color: #ffffff;
-        letter-spacing: 1px;
-        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-        margin-bottom: 16px;
-    }
+.gallery-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center 35%;
+  z-index: 0;
+}
 
-    .gallery-subtitle {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 1.05rem;
-        max-width: 680px;
-        margin: 0 auto;
-        line-height: 1.6;
-    }
+.gallery-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 166, 94, 0.35) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(5, 36, 45, 0.88) 0%, rgba(7, 48, 58, 0.58) 52%, rgba(9, 44, 54, 0.42) 100%),
+    linear-gradient(180deg, rgba(4, 28, 35, 0.72) 0%, transparent 28%, rgba(5, 38, 46, 0.85) 95%);
+  z-index: 1;
+}
 
-    /* 3D Cube Showcase Section */
-    .cube-showcase-section {
-        background: linear-gradient(180deg, #0b3446 0%, #07222e 100%);
-        padding: 95px 0 85px 0;
-        position: relative;
-        overflow: hidden;
-        scroll-margin-top: 100px;
-    }
+.gallery-hero .container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
 
-    .showcase-header {
-        text-align: center;
-        margin-bottom: 45px;
-        scroll-margin-top: 110px;
-    }
+.gallery-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+}
 
-    .showcase-header h2 {
-        color: #ffffff;
-        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-        font-weight: 800;
-        letter-spacing: 1px;
-    }
+.gallery-badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #38e8cb;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
 
-    .showcase-header p {
-        color: var(--gallery-primary);
-        font-size: 0.95rem;
-        font-weight: 600;
-    }
+.gallery-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 3.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0 0 22px;
+  letter-spacing: -1px;
+  white-space: normal;
+}
 
-    .center-cube {
-        width: 90%;
-        max-width: 600px;
-        margin: 0 auto;
-        perspective: 1200px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-    }
+.gallery-hero-title-accent {
+  display: block;
+  font-family: 'Dancing Script', cursive;
+  font-style: italic;
+  font-weight: 700;
+  color: #38e8cb;
+  font-size: clamp(3.2rem, 5vw, 5rem);
+  margin-top: 5px;
+  line-height: 1.15;
+}
 
-    .center-cube input[type="radio"] {
-        display: none;
-    }
+.gallery-subtitle {
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: #d2e3e8;
+  max-width: 535px;
+  margin: 0 0 30px;
+  font-weight: 400;
+}
 
-    .cube-card {
-        position: relative;
-        width: 320px;
-        height: 280px;
-        transform-style: preserve-3d;
-        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-        border-radius: var(--gallery-card-radius);
-        margin-bottom: 30px;
-    }
+.gallery-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 36px;
+}
 
-    .cube-card img {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: var(--gallery-card-radius);
-        border: 2px solid rgba(64, 224, 208, 0.6);
-        backface-visibility: hidden;
-    }
+.gallery-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #eef7f8;
+}
 
-    .cube-card img:nth-child(1) {
-        transform: rotateX(-270deg) translateY(-140px);
-        transform-origin: top left;
-    }
+.gallery-feature-item i {
+  color: #38e8cb;
+  font-size: 1.2rem;
+}
 
-    .cube-card img:nth-child(2) {
-        transform: translateZ(140px);
-    }
+.gallery-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  border-radius: 50px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: rgba(13, 62, 72, 0.65);
+  border: 2px solid #38e8cb;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(56, 232, 203, 0.25);
+  transition: all 0.3s ease;
+}
 
-    .cube-card img:nth-child(3) {
-        transform: rotateX(-90deg) translateY(140px);
-        transform-origin: bottom center;
-    }
+.gallery-hero-cta:hover {
+  background: #38e8cb;
+  color: #04252e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(56, 232, 203, 0.45);
+}
 
-    .cube-card img:nth-child(4) {
-        transform: rotateX(-180deg) translateY(280px) translateZ(140px);
-        transform-origin: bottom right;
-    }
+.gallery-hero-right {
+  position: relative;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    #cube-tab-1:checked ~ .cube-card { transform: rotateX(-90deg); }
-    #cube-tab-2:checked ~ .cube-card { transform: rotateX(0deg); }
-    #cube-tab-3:checked ~ .cube-card { transform: rotateX(90deg); }
-    #cube-tab-4:checked ~ .cube-card { transform: rotateX(180deg); }
+.gallery-flight-path {
+  position: absolute;
+  top: -15px;
+  right: -35px;
+  width: 620px;
+  height: 330px;
+  z-index: 1;
+  pointer-events: none;
+}
 
-    .cube-controls {
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        flex-wrap: wrap;
-    }
+.gallery-plane-icon {
+  position: absolute;
+  top: 46px;
+  right: -12px;
+  z-index: 5;
+  color: #ffffff;
+  font-size: 2.3rem;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
 
-    .cube-controls label {
-        width: 72px;
-        height: 60px;
-        border-radius: 10px;
-        overflow: hidden;
-        cursor: pointer;
-        border: 2px solid transparent;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
+.gallery-collage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 
-    .cube-controls label img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: grayscale(0.7);
-        opacity: 0.7;
-        transition: all 0.3s ease;
-    }
+.gallery-hero-card {
+  position: absolute;
+  background: #ffffff;
+  padding: 11px;
+  border-radius: 22px;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.48);
+  transition: transform 0.35s ease;
+}
 
-    .cube-controls label:hover img {
-        filter: grayscale(0);
-        opacity: 1;
-    }
+.gallery-hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
 
-    #cube-tab-1:checked ~ .cube-controls label:nth-child(1),
-    #cube-tab-2:checked ~ .cube-controls label:nth-child(2),
-    #cube-tab-3:checked ~ .cube-controls label:nth-child(3),
-    #cube-tab-4:checked ~ .cube-controls label:nth-child(4) {
-        border-color: var(--gallery-primary);
-        transform: scale(1.08);
-    }
+.gallery-hero-card.card-left {
+  width: 210px;
+  height: 225px;
+  left: 6px;
+  bottom: 34px;
+  transform: rotate(-10deg);
+  z-index: 2;
+}
 
-    #cube-tab-1:checked ~ .cube-controls label:nth-child(1) img,
-    #cube-tab-2:checked ~ .cube-controls label:nth-child(2) img,
-    #cube-tab-3:checked ~ .cube-controls label:nth-child(3) img,
-    #cube-tab-4:checked ~ .cube-controls label:nth-child(4) img {
-        filter: grayscale(0);
-        opacity: 1;
-    }
+.gallery-hero-card.card-center {
+  width: 280px;
+  height: 340px;
+  left: 126px;
+  top: 14px;
+  transform: rotate(-8deg);
+  z-index: 4;
+  padding: 13px;
+  border-radius: 24px;
+}
+
+.gallery-hero-card.card-right {
+  width: 240px;
+  height: 275px;
+  right: -22px;
+  bottom: 22px;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+.gallery-hero-card:hover {
+  transform: scale(1.04) rotate(0deg);
+  z-index: 10;
+}
+
+.gallery-hero-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 155px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.gallery-hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .gallery-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .gallery-hero-title {
+    white-space: normal;
+  }
+
+  .gallery-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gallery-features {
+    justify-content: center;
+  }
+
+  .gallery-hero-right {
+    max-width: 560px;
+    width: 100%;
+    margin: 20px auto 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .gallery-hero {
+    padding: 145px 0 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-hero {
+    padding: 135px 0 130px;
+    scroll-margin-top: 95px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-hero {
+    padding-top: 110px;
+  }
+
+  .gallery-hero-right {
+    height: 360px;
+  }
+
+  .gallery-hero-card.card-center {
+    width: 220px;
+    height: 270px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-6deg);
+  }
+
+  .gallery-hero-card.card-left {
+    width: 150px;
+    height: 165px;
+    left: 5px;
+  }
+
+  .gallery-hero-card.card-right {
+    width: 160px;
+    height: 185px;
+    right: 5px;
+  }
+}
+
+
+/* 3d glob section */----------
+
+/* 3D Interactive Globe Highlights Section */
+section.cube-showcase-section#cube-showcase {
+    background-color: #092c3c !important;
+    background-image: linear-gradient(180deg, #0b3446 0%, #07222e 100%) !important;
+    padding: 80px 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    scroll-margin-top: 100px;
+    min-height: 520px;
+}
+
+section.cube-showcase-section#cube-showcase .container {
+    position: relative;
+    z-index: 2;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+section.cube-showcase-section#cube-showcase .showcase-header {
+    text-align: center !important;
+    margin-bottom: 28px !important;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+section.cube-showcase-section#cube-showcase .showcase-header h2 {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px;
+    margin: 0 0 6px 0 !important;
+}
+
+section.cube-showcase-section#cube-showcase .showcase-header p {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #2dd4bf !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+.globe-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    height: 310px;
+    margin: 0 auto 28px auto;
+    perspective: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pure CSS Globe Rings (Zero Extra Images) */
+.globe-ring-outer {
+    position: absolute;
+    width: 340px;
+    height: 290px;
+    border-radius: 50%;
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    box-shadow: inset 0 0 28px rgba(45, 212, 191, 0.1);
+    pointer-events: none;
+}
+
+.globe-ring-base {
+    position: absolute;
+    bottom: 4px;
+    width: 420px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px dashed rgba(45, 212, 191, 0.32);
+    background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.16) 0%, transparent 72%);
+    transform: rotateX(72deg);
+    pointer-events: none;
+}
+
+.globe-carousel {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.globe-lens {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(45, 212, 191, 0.65);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(45, 212, 191, 0.22);
+    background: #082b3c;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+.globe-lens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.globe-lens-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 22%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.03) 42%,
+        rgba(7, 34, 46, 0.45) 100%
+    );
+    pointer-events: none;
+}
+
+.globe-lens-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(8, 43, 60, 0.88);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    color: #f8fafc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Glassmorphism Thumbnail Dock */
+.cube-controls {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    border-radius: 18px;
+    background: rgba(8, 43, 60, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+}
+
+.globe-thumb {
+    width: 68px;
+    height: 54px;
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.globe-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.6);
+    opacity: 0.7;
+    transition: all 0.25s ease;
+}
+
+.globe-thumb:hover img,
+.globe-thumb.active img {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.globe-thumb.active {
+    border-color: #2dd4bf;
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 4px 14px rgba(45, 212, 191, 0.35);
+}
+
+@media (max-width: 576px) {
+    .globe-wrapper { height: 265px; }
+    .globe-carousel { width: 175px; height: 175px; }
+    .globe-ring-outer { width: 255px; height: 220px; }
+    .globe-ring-base { width: 290px; }
+    .globe-thumb { width: 54px; height: 44px; }
+}
+
 
     /* Photo Grid Section */
     .photo-grid-section {
@@ -383,56 +724,111 @@
         border-radius: 12px;
     }
 
-    /* CTA Section - Seamless connection with footer */
-    .gallery-cta-section {
-        background: linear-gradient(135deg, #07222e 0%, #0b3446 100%);
-        padding: 85px 0;
-        text-align: center;
-        color: #ffffff;
-        border-top: 1px solid rgba(64, 224, 208, 0.2);
-        margin-bottom: 0 !important;
-        scroll-margin-top: 100px;
-    }
+    /* CTA Section - Dynamic Background & Seamless Footer Blend */
+.gallery-cta-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #07222e;
+    padding: 95px 0;
+    text-align: center;
+    color: #ffffff;
+    border-top: 1px solid rgba(64, 224, 208, 0.25);
+    margin-bottom: 0 !important;
+    scroll-margin-top: 100px;
+}
 
-    .gallery-cta-btn {
-        background-color: var(--gallery-primary);
-        color: #07222e;
-        font-weight: 700;
-        border-radius: 30px;
-        padding: 12px 35px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.3s ease;
-        border: none;
-    }
+/* Stacked Background Slides (GPU-accelerated opacity transition) */
+.cta-bg-slider,
+.cta-bg-slide,
+.cta-bg-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
 
-    .gallery-cta-btn:hover {
-        background-color: #ffffff;
-        color: #07222e;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(64, 224, 208, 0.3);
-    }
+.cta-bg-slide {
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.85s ease-in-out;
+    will-change: opacity;
+}
 
-    .gallery-cta-btn-outline {
-        border: 2px solid var(--gallery-primary);
-        color: #ffffff;
-        font-weight: 700;
-        border-radius: 30px;
-        padding: 10px 32px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.3s ease;
-    }
+.cta-bg-slide.active {
+    opacity: 1;
+}
 
-    .gallery-cta-btn-outline:hover {
-        background-color: var(--gallery-primary);
-        color: #07222e;
-        transform: translateY(-2px);
-    }
+/* Readability tint + seamless fade into #07222e footer */
+.cta-bg-overlay {
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 34, 46, 0.55) 0%,
+        rgba(7, 34, 46, 0.45) 55%,
+        rgba(7, 34, 46, 0.92) 88%,
+        #07222e 100%
+    );
+}
+
+/* Typography matching reference image */
+.cta-heading {
+    color: #e6c675;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+    letter-spacing: 0.3px;
+}
+
+.cta-subtext {
+    max-width: 650px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Primary Glowing Teal Button */
+.gallery-cta-btn {
+    background: linear-gradient(135deg, #2dd4bf 0%, #40e0d0 100%);
+    color: #07222e;
+    font-weight: 700;
+    border-radius: 30px;
+    padding: 12px 35px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    border: none;
+}
+
+.gallery-cta-btn:hover {
+    background: #ffffff;
+    color: #07222e;
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(64, 224, 208, 0.75);
+}
+
+/* Glass Outline Secondary Button */
+.gallery-cta-btn-outline {
+    background: rgba(7, 34, 46, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 2px solid #2dd4bf;
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 30px;
+    padding: 10px 32px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.gallery-cta-btn-outline:hover {
+    background-color: #2dd4bf;
+    color: #07222e;
+    transform: translateY(-2px);
+}
 
     /* Responsive Adjustments for Tablet & Mobile */
     @media (max-width: 991px) {
@@ -511,46 +907,217 @@
             height: 200px;
         }
     }
+
 </style>
+  
 {% endblock %}
 
 {% block content %}
-<!-- Gallery Hero Banner -->
-<div class="gallery-hero">
-    <div class="container">
-        <span class="gallery-badge">DESTINATION SHOWCASE</span>
-        <h1 class="gallery-title">PHOTO & DESTINATION GALLERY</h1>
-        <p class="gallery-subtitle">Immerse yourself in breathtaking panoramas, iconic landmarks, and world-class wonders captured by our explorers across the globe.</p>
-    </div>
-</div>
 
-<!-- 3D Interactive Cube Showcase Section -->
+
+<!-- Gallery Hero Banner -->
+<section class="gallery-hero">
+  <!-- Background & Atmospheric Overlays -->
+  <div class="gallery-hero-bg"></div>
+  <div class="gallery-hero-overlay"></div>
+
+  <div class="container gallery-hero-grid">
+    <!-- Left Content -->
+    <div class="gallery-hero-left">
+      <span class="gallery-badge">DESTINATION SHOWCASE</span>
+      <h1 class="gallery-hero-title">
+        Photo &amp; Destination
+        <span class="gallery-hero-title-accent">Gallery</span>
+      </h1>
+      <p class="gallery-subtitle">
+        Immerse yourself in breathtaking panoramas, iconic landmarks, and world-class wonders captured by our explorers across the globe.
+      </p>
+
+      <!-- Feature Highlights -->
+      <div class="gallery-features">
+        <div class="gallery-feature-item">
+          <i class="fa-solid fa-camera"></i>
+          <span>Stunning Photos</span>
+        </div>
+        <div class="gallery-feature-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Top Destinations</span>
+        </div>
+        <div class="gallery-feature-item">
+          <i class="fa-regular fa-images"></i>
+          <span>Travel Moments</span>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#cube-showcase" class="gallery-hero-cta">
+        Explore Gallery <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Right Collage & Airplane Trail -->
+    <div class="gallery-hero-right">
+      <!-- Dashed Flight Trail -->
+      <svg class="gallery-flight-path" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M 40 200 C 120 90, 260 280, 380 150 C 440 85, 490 165, 555 95"
+          stroke="rgba(255, 255, 255, 0.78)"
+          stroke-width="2.5"
+          stroke-dasharray="9 9"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- Plane Icon -->
+      <div class="gallery-plane-icon">
+        <i class="fa-solid fa-plane"></i>
+      </div>
+
+      <!-- 3 Tilted Photo Cards -->
+      <div class="gallery-collage">
+        <div class="gallery-hero-card card-left">
+          <img
+            src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=600&q=80"
+            alt="Tea Plantations"
+          />
+        </div>
+
+        <div class="gallery-hero-card card-center">
+          <img
+            src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=85"
+            alt="Kerala Houseboat"
+          />
+        </div>
+
+        <div class="gallery-hero-card card-right">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+            alt="Sunset Lighthouse"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Luminous Wave Divider -->
+  <div class="gallery-hero-wave">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="galleryWaveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#76c4cb" stop-opacity="0.72" />
+          <stop offset="45%" stop-color="#175866" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#062832" stop-opacity="1" />
+        </linearGradient>
+        <filter id="galleryWaveGlow" x="-10%" y="-20%" width="120%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <path d="M0,75 C420,25 980,5 1440,68 L1440,160 L0,160 Z" fill="url(#galleryWaveGrad)" />
+      <path
+        d="M0,75 C420,25 980,5 1440,68"
+        fill="none"
+        stroke="rgba(215, 248, 250, 0.85)"
+        stroke-width="2.5"
+        filter="url(#galleryWaveGlow)"
+      />
+    </svg>
+  </div>
+</section>
+
+
+<!-- 3D Interactive Globe Highlights Section -->
 <section class="cube-showcase-section" id="cube-showcase">
+
+    <style>
+        #cube-showcase.cube-showcase-section {
+            background-color: #0d3b4e !important;
+            background-image:
+                radial-gradient(circle at 50% 52%, rgba(45, 212, 191, 0.22) 0%, rgba(15, 68, 89, 0.35) 38%, rgba(8, 36, 48, 0.95) 85%),
+                radial-gradient(rgba(94, 234, 212, 0.32) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+                linear-gradient(180deg, #104960 0%, #0b3446 55%, #082735 100%) !important;
+            background-size: 100% 100%, 110px 110px, 75px 75px, 100% 100% !important;
+            background-position: 0 0, 20px 30px, 55px 15px, 0 0 !important;
+            padding: 80px 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        #cube-showcase.cube-showcase-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-radial-gradient(circle at 50% 54%, transparent 0, transparent 78px, rgba(94, 234, 212, 0.06) 79px, transparent 80px),
+                linear-gradient(90deg, transparent 49.8%, rgba(94, 234, 212, 0.07) 50%, transparent 50.2%),
+                linear-gradient(0deg, transparent 53.8%, rgba(94, 234, 212, 0.07) 54%, transparent 54.2%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #cube-showcase.cube-showcase-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 1px 0 rgba(94, 234, 212, 0.25), inset 0 -1px 0 rgba(94, 234, 212, 0.25);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
     <div class="container">
         <div class="showcase-header">
             <h2>3D INTERACTIVE HIGHLIGHTS</h2>
-            <p>Select any thumbnail below to spin the showcase cube</p>
+            <p>Select any thumbnail below to spin the destination globe</p>
         </div>
 
-        <div class="center-cube">
-            <input type="radio" checked name="cube-active" id="cube-tab-1">
-            <input type="radio" name="cube-active" id="cube-tab-2">
-            <input type="radio" name="cube-active" id="cube-tab-3">
-            <input type="radio" name="cube-active" id="cube-tab-4">
+        <div class="globe-wrapper">
+            <!-- Lightweight CSS Orbital Rings & Base Glow -->
+            <div class="globe-ring-outer"></div>
+            <div class="globe-ring-base"></div>
 
-            <div class="cube-card">
-                <img src="{% static 'public/box1.jpg' %}" alt="Greece - Santorini Panorama">
-                <img src="{% static 'public/box2.jpg' %}" alt="London - Westminster Architecture">
-                <img src="{% static 'public/box3.jpg' %}" alt="Maldives - Azure Overwater Retreat">
-                <img src="{% static 'public/box4.jpg' %}" alt="Paris - Eiffel Tower Skyline">
+            <!-- Rotating 3D Globe Ring -->
+            <div class="globe-carousel" id="falconGlobeCarousel">
+                <div class="globe-lens" data-index="0">
+                    <img src="{% static 'public/box1.jpg' %}" alt="Greece - Santorini Panorama">
+                    <div class="globe-lens-glare"></div>
+                    <span class="globe-lens-caption">Greece</span>
+                </div>
+                <div class="globe-lens" data-index="1">
+                    <img src="{% static 'public/box2.jpg' %}" alt="London - Westminster Architecture">
+                    <div class="globe-lens-glare"></div>
+                    <span class="globe-lens-caption">London</span>
+                </div>
+                <div class="globe-lens" data-index="2">
+                    <img src="{% static 'public/box3.jpg' %}" alt="Maldives - Azure Overwater Retreat">
+                    <div class="globe-lens-glare"></div>
+                    <span class="globe-lens-caption">Maldives</span>
+                </div>
+                <div class="globe-lens" data-index="3">
+                    <img src="{% static 'public/box4.jpg' %}" alt="Paris - Eiffel Tower Skyline">
+                    <div class="globe-lens-glare"></div>
+                    <span class="globe-lens-caption">Paris</span>
+                </div>
             </div>
+        </div>
 
-            <div class="cube-controls">
-                <label for="cube-tab-1" title="Greece"><img src="{% static 'public/box1.jpg' %}" alt="Greece thumbnail"></label>
-                <label for="cube-tab-2" title="London"><img src="{% static 'public/box2.jpg' %}" alt="London thumbnail"></label>
-                <label for="cube-tab-3" title="Maldives"><img src="{% static 'public/box3.jpg' %}" alt="Maldives thumbnail"></label>
-                <label for="cube-tab-4" title="Paris"><img src="{% static 'public/box4.jpg' %}" alt="Paris thumbnail"></label>
-            </div>
+        <!-- Thumbnail Controls -->
+        <div class="cube-controls" id="globeThumbControls">
+            <button type="button" class="globe-thumb active" data-target="0" title="Greece">
+                <img src="{% static 'public/box1.jpg' %}" alt="Greece thumbnail">
+            </button>
+            <button type="button" class="globe-thumb" data-target="1" title="London">
+                <img src="{% static 'public/box2.jpg' %}" alt="London thumbnail">
+            </button>
+            <button type="button" class="globe-thumb" data-target="2" title="Maldives">
+                <img src="{% static 'public/box3.jpg' %}" alt="Maldives thumbnail">
+            </button>
+            <button type="button" class="globe-thumb" data-target="3" title="Paris">
+                <img src="{% static 'public/box4.jpg' %}" alt="Paris thumbnail">
+            </button>
         </div>
     </div>
 </section>
@@ -959,40 +1526,25 @@
 
 <!-- Call to Action Banner -->
 <section class="gallery-cta-section" id="gallery-cta">
-    <div class="container text-center">
-        <h2 class="display-6 fw-bold mb-3">Ready to Create Your Own Travel Memories?</h2>
-        <p class="text-light lead mx-auto mb-4" style="max-width: 650px;">Choose from our exclusive, hand-crafted packages or book a personalized tour with Falcon today.</p>
+    <!-- Lightweight Crossfading Background Layers -->
+    <div class="cta-bg-slider" aria-hidden="true">
+        <div class="cta-bg-slide active" style="background-image: url('{% static 'public/cta-bg-1.jpg' %}');"></div>
+        <div class="cta-bg-slide" style="background-image: url('{% static 'public/cta-bg-2.jpg' %}');"></div>
+        <div class="cta-bg-slide" style="background-image: url('{% static 'public/cta-bg-.jpg' %}');"></div>
+    </div>
+    
+    <!-- Dark Vignette & Bottom Footer Fade Overlay -->
+    <div class="cta-bg-overlay" aria-hidden="true"></div>
+
+    <div class="container text-center position-relative" style="z-index: 2;">
+        <h2 class="display-6 fw-bold mb-3 cta-heading">Ready to Create Your Own Travel Memories?</h2>
+        <p class="text-light lead mx-auto mb-4 cta-subtext">Choose from our exclusive, hand-crafted packages or book a personalized tour with Falcon today.</p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{% url 'packages' %}" class="gallery-cta-btn shadow"><i class="fa-solid fa-box-open"></i>Explore Packages</a>
+            <a href="{% url 'packages' %}" class="gallery-cta-btn"><i class="fa-solid fa-box-open"></i>Explore Packages</a>
             <a href="{% url 'booking' %}" class="gallery-cta-btn-outline"><i class="fa-solid fa-calendar-days"></i>Book A Tour</a>
         </div>
     </div>
 </section>
-
-<!-- Full-Size Lightbox Modal -->
-<div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content shadow-lg">
-            <div class="modal-header border-0 pb-0">
-                <div>
-                    <span id="modalCategory" class="badge rounded-pill bg-info text-dark fw-bold mb-1">Destinations</span>
-                    <h5 class="modal-title fw-bold text-white" id="galleryModalLabel">Destination Preview</h5>
-                    <p id="modalLocation" class="text-info small mb-0"><i class="fa-solid fa-location-dot me-1"></i>Location</p>
-                </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center p-3">
-                <img src="" id="modalImg" class="gallery-modal-img img-fluid shadow" alt="Full Preview">
-            </div>
-            <div class="modal-footer border-0 pt-0 justify-content-between">
-                <a href="{% url 'booking' %}" class="btn btn-sm btn-info rounded-pill px-3 py-1 fw-bold text-dark">
-                    <i class="fa-solid fa-plane-departure me-1"></i>Book This Destination
-                </a>
-                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
 {% endblock %}
 
 {% block extra_js %}
@@ -1053,5 +1605,100 @@
             });
         });
     });
+
+
+// 3Dblock js----------
+document.addEventListener('DOMContentLoaded', function () {
+    const carousel = document.getElementById('falconGlobeCarousel');
+    if (!carousel) return;
+
+    const lenses = Array.from(carousel.querySelectorAll('.globe-lens'));
+    const thumbs = Array.from(document.querySelectorAll('#globeThumbControls .globe-thumb'));
+    const total = lenses.length;
+    let currentIndex = 0;
+
+    function layoutLenses() {
+        const isMobile = window.innerWidth <= 576;
+        const sideOffset = isMobile ? 105 : 155;
+
+        lenses.forEach((lens, idx) => {
+            let diff = idx - currentIndex;
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+
+            if (diff === 0) {
+                lens.style.transform = 'translateX(0px) translateZ(60px) rotateY(0deg) scale(1)';
+                lens.style.opacity = '1';
+                lens.style.filter = 'brightness(1)';
+                lens.style.zIndex = '4';
+            } else if (diff === 1) {
+                // Right side lens
+                lens.style.transform = `translateX(${sideOffset}px) translateZ(-20px) rotateY(-36deg) scale(0.76)`;
+                lens.style.opacity = '0.88';
+                lens.style.filter = 'brightness(0.78)';
+                lens.style.zIndex = '3';
+            } else if (diff === -1) {
+                // Left side lens
+                lens.style.transform = `translateX(-${sideOffset}px) translateZ(-20px) rotateY(36deg) scale(0.76)`;
+                lens.style.opacity = '0.88';
+                lens.style.filter = 'brightness(0.78)';
+                lens.style.zIndex = '3';
+            } else {
+                // Back lens
+                lens.style.transform = 'translateX(0px) translateZ(-120px) scale(0.55)';
+                lens.style.opacity = '0';
+                lens.style.filter = 'brightness(0.45)';
+                lens.style.zIndex = '1';
+            }
+        });
+    }
+
+    function setActiveGlobeItem(targetIndex) {
+        currentIndex = ((targetIndex % total) + total) % total;
+        thumbs.forEach((btn, idx) => {
+            btn.classList.toggle('active', idx === currentIndex);
+        });
+        layoutLenses();
+    }
+
+    thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setActiveGlobeItem(Number(btn.dataset.target));
+        });
+    });
+
+    lenses.forEach((lens) => {
+        lens.addEventListener('click', () => {
+            const idx = Number(lens.dataset.index);
+            if (idx !== currentIndex) setActiveGlobeItem(idx);
+        });
+    });
+
+    window.addEventListener('resize', layoutLenses);
+    setActiveGlobeItem(0);
+});
+
+
+
+// cta section js////////
+
+document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll("#gallery-cta .cta-bg-slide");
+    slides.forEach((slide) => {
+        if (slide.dataset.bg) {
+            slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+        }
+    });
+
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+    setInterval(() => {
+        slides[currentIndex].classList.remove("active");
+        currentIndex = (currentIndex + 1) % slides.length;
+        slides[currentIndex].classList.add("active");
+    }, 2000);
+});
+
 </script>
 {% endblock %}
